@@ -1,0 +1,8 @@
+{
+  "name": "Swasthya Disha (স্বাস্থ্য দিশা)",
+  "description": "সুস্থ থাকুন, সচেতন থাকুন — সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা, রোগ প্রতিরোধ ও ২৬টি নির্ভরযোগ্য স্বাস্থ্য ক্যালকুলেটর।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
