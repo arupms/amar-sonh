@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { INITIAL_ARTICLES } from './data/articles';
 import { ADDITIONAL_ARTICLES } from './data/moreArticles';
 import type { HealthArticle } from './types/health';
@@ -36,6 +36,13 @@ import {
 } from './pages/LegalPages';
 import { CmsPage, DeploymentGuidePage } from './pages/CmsAndDeploymentPages';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const GA_MEASUREMENT_ID = 'G-KLF6NSBY8P';
 const DEFAULT_ARTICLES: HealthArticle[] = [...INITIAL_ARTICLES, ...ADDITIONAL_ARTICLES];
 
 export default function App() {
@@ -45,6 +52,23 @@ export default function App() {
   const [articles, setArticles] = useState<HealthArticle[]>(DEFAULT_ARTICLES);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const isInitialRoute = useRef(true);
+
+  // Send GA4 page_view on client-side route transitions (initial load handled by gtag config)
+  useEffect(() => {
+    if (isInitialRoute.current) {
+      isInitialRoute.current = false;
+      return;
+    }
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        send_to: GA_MEASUREMENT_ID,
+        page_path: currentPath,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  }, [currentPath]);
 
   // Load any CMS-published articles from backend API
   useEffect(() => {
