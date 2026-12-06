@@ -578,6 +578,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ব্যবহারের শর্তাবলী (Terms)
               </a>
               <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/privacy-policy');
+                }}
+                className="font-semibold text-slate-700 hover:underline"
+              >
+                গোপনীয়তা নীতি (Privacy Policy)
+              </a>
+              <a
                 href="/editorial-policy"
                 onClick={(e) => {
                   e.preventDefault();
@@ -696,13 +706,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 />
                 <span>
                   আমি স্বাস্থ্য দিশার{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/privacy-policy')}
-                    className="text-sky-700 underline cursor-pointer"
+                  <a
+                    href="/privacy-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/privacy-policy');
+                    }}
+                    className="text-sky-700 underline"
                   >
-                    গোপনীয়তা নীতি
-                  </button>{' '}
+                    গোপনীয়তা নীতি (Privacy Policy)
+                  </a>{' '}
                   অনুযায়ী ইমেইল পেতে সম্মত।
                 </span>
               </label>

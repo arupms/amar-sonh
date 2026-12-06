@@ -327,14 +327,30 @@ export const ContactPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors cursor-pointer"
-        >
-          <Send className="w-4 h-4" />
-          বার্তা পাঠান
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 rounded-lg transition-colors cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+            বার্তা পাঠান
+          </button>
+          <p className="text-xs text-slate-500">
+            বার্তা পাঠানোর মাধ্যমে আপনি আমাদের{' '}
+            <a
+              href="/privacy-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/privacy-policy');
+              }}
+              className="text-sky-700 underline hover:text-sky-800"
+            >
+              গোপনীয়তা নীতি (Privacy Policy)
+            </a>{' '}
+            মেনে নিচ্ছেন।
+          </p>
+        </div>
       </form>
     </div>
   );

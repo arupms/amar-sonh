@@ -165,7 +165,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     onChange={(e) => setConsent(e.target.checked)}
                     className="mt-0.5 accent-emerald-500"
                   />
-                  <span>গোপনীয়তা নীতি অনুযায়ী নিউজলেটার পেতে সম্মত।</span>
+                  <span>
+                    <a
+                      href="/privacy-policy"
+                      onClick={(e) => handleLink(e, '/privacy-policy')}
+                      className="text-sky-400 underline hover:text-sky-300"
+                    >
+                      গোপনীয়তা নীতি (Privacy Policy)
+                    </a>{' '}
+                    অনুযায়ী নিউজলেটার পেতে সম্মত।
+                  </span>
                 </label>
                 {status === 'success' && (
                   <p className="text-xs text-emerald-400 flex items-center gap-1.5">
@@ -230,7 +239,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Terms
             </a>
             <a href="/privacy-policy" onClick={(e) => handleLink(e, '/privacy-policy')} className="hover:text-white transition-colors">
-              Privacy
+              Privacy Policy
             </a>
             <a href="/medical-disclaimer" onClick={(e) => handleLink(e, '/medical-disclaimer')} className="hover:text-white transition-colors">
               Medical Disclaimer
