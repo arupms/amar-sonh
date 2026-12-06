@@ -17,14 +17,61 @@ interface InfoPageProps {
   onNavigate: (path: string) => void;
 }
 
-export const AboutPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
-    <SeoHead
-      title="আমাদের সম্পর্কে (About Us) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশা (Swasthya Disha) — বাংলাভাষী সাধারণ মানুষ ও রোগীদের জন্য সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও স্বাস্থ্য ক্যালকুলেটর পোর্টাল।"
-      path="/about"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'আমাদের সম্পর্কে' }]} onNavigate={onNavigate} />
+const getOrigin = () => (typeof window !== 'undefined' ? window.location.origin : '');
+
+export const AboutPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <SeoHead
+        title="আমাদের সম্পর্কে (About Us) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশা (Swasthya Disha) — বাংলাভাষী সাধারণ মানুষ ও রোগীদের জন্য সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও স্বাস্থ্য ক্যালকুলেটর পোর্টাল।"
+        path="/about"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'আমাদের সম্পর্কে: স্বাস্থ্য দিশা (Swasthya Disha)',
+            description:
+              'স্বাস্থ্য দিশা — ভারত, বাংলাদেশ এবং বিশ্বব্যাপী বাংলাভাষী জনগোষ্ঠীর জন্য প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও ২৬টি স্বাস্থ্য হিসাব ক্যালকুলেটর পোর্টাল।',
+            inLanguage: 'bn',
+            url: `${origin}/about`,
+            mainEntity: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+              alternateName: 'Swasthya Disha',
+              slogan: 'সুস্থ থাকুন, সচেতন থাকুন।',
+              url: `${origin}/`,
+              areaServed: ['IN', 'BD'],
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'বাংলা প্রমাণ-ভিত্তিক স্বাস্থ্য শিক্ষা ও ২৬টি স্বাস্থ্য ক্যালকুলেটর',
+            serviceType: 'Preventive Healthcare Education & Clinical Health Calculators',
+            provider: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+            areaServed: ['IN', 'BD'],
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'আমাদের সম্পর্কে', item: `${origin}/about` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'আমাদের সম্পর্কে' }]} onNavigate={onNavigate} />
 
     <header className="space-y-3 pb-6 border-b border-slate-200">
       <div className="text-xs font-semibold text-sky-700">About Swasthya Disha</div>
@@ -75,7 +122,8 @@ export const AboutPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export const ContactPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
   const [name, setName] = useState('');
@@ -121,12 +169,44 @@ export const ContactPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
     }
   };
 
+  const origin = getOrigin();
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
       <SeoHead
         title="যোগাযোগ (Contact Us) | স্বাস্থ্য দিশা"
         description="স্বাস্থ্য দিশা সম্পাদকীয় দলের সাথে যোগাযোগ করুন—মতামত, তথ্য সংশোধন বা শিক্ষামূলক পরামর্শ পাঠান।"
         path="/contact"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'যোগাযোগ করুন — স্বাস্থ্য দিশা',
+            description:
+              'স্বাস্থ্য দিশা সম্পাদকীয় দলের সাথে যোগাযোগ, তথ্য সংশোধন ও DPDP Act ডেটা অনুরোধ পাতা।',
+            inLanguage: 'bn',
+            url: `${origin}/contact`,
+            mainEntity: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+              url: `${origin}/`,
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'Editorial and Reader Support',
+                availableLanguage: ['Bengali', 'English'],
+                url: `${origin}/contact`,
+              },
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'যোগাযোগ', item: `${origin}/contact` },
+            ],
+          },
+        ]}
       />
       <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'যোগাযোগ' }]} onNavigate={onNavigate} />
 
@@ -260,14 +340,57 @@ export const ContactPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
   );
 };
 
-export const NewsPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
-  <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
-    <SeoHead
-      title="চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা"
-      description="WHO, ICMR, KDIGO ও CDC-এর সর্বশেষ জনস্বাস্থ্য নির্দেশিকা এবং চিকিৎসা আপডেট বাংলায় পড়ুন।"
-      path="/news"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা সংবাদ' }]} onNavigate={onNavigate} />
+export const NewsPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <SeoHead
+        title="চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা"
+        description="WHO, ICMR, KDIGO ও CDC-এর সর্বশেষ জনস্বাস্থ্য নির্দেশিকা এবং চিকিৎসা আপডেট বাংলায় পড়ুন।"
+        path="/news"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট',
+            description:
+              'WHO, ICMR, KDIGO ও CDC-এর সর্বশেষ জনস্বাস্থ্য নির্দেশিকা এবং চিকিৎসা আপডেট।',
+            inLanguage: 'bn',
+            url: `${origin}/news`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'জনস্বাস্থ্য ও চিকিৎসা নির্দেশিকা সংবাদ',
+            numberOfItems: MEDICAL_NEWS.length,
+            itemListElement: MEDICAL_NEWS.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'NewsArticle',
+                headline: item.titleBn,
+                description: item.summaryBn,
+                articleSection: item.topicBn,
+                inLanguage: 'bn',
+                url: item.sourceUrl,
+                publisher: {
+                  '@type': 'Organization',
+                  name: item.sourceName,
+                },
+              },
+            })),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'চিকিৎসা সংবাদ', item: `${origin}/news` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা সংবাদ' }]} onNavigate={onNavigate} />
 
     <header className="space-y-2 pb-6 border-b border-slate-200">
       <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 font-display">
@@ -307,25 +430,40 @@ export const NewsPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
       ))}
     </div>
   </div>
-);
+  );
+};
 
 export const FaqPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const origin = getOrigin();
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
       <SeoHead
         title="সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ) | স্বাস্থ্য দিশা"
         description="স্বাস্থ্য দিশা পোর্টাল, ক্যালকুলেটর নির্ভরযোগ্যতা, চিকিৎসা তথ্যসূত্র এবং জরুরি সতর্কতা সম্পর্কিত সাধারণ প্রশ্নোত্তর।"
         path="/faq"
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: GENERAL_FAQS.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer },
-          })),
-        }}
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            name: 'সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ) — স্বাস্থ্য দিশা',
+            inLanguage: 'bn',
+            url: `${origin}/faq`,
+            mainEntity: GENERAL_FAQS.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'জিজ্ঞাসিত প্রশ্ন (FAQ)', item: `${origin}/faq` },
+            ],
+          },
+        ]}
       />
       <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'জিজ্ঞাসিত প্রশ্ন (FAQ)' }]} onNavigate={onNavigate} />
 
@@ -369,14 +507,39 @@ export const FaqPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
   );
 };
 
-export const EditorialPolicyPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="সম্পাদকীয় নীতিমালা (Editorial Policy) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশায় কীভাবে চিকিৎসা বিষয় নির্বাচন, সহজ বাংলায় উপস্থাপন, সংশোধন ও বিজ্ঞাপন থেকে স্বতন্ত্রতা বজায় রাখা হয়।"
-      path="/editorial-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'সম্পাদকীয় নীতিমালা' }]} onNavigate={onNavigate} />
+export const EditorialPolicyPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="সম্পাদকীয় নীতিমালা (Editorial Policy) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশায় কীভাবে চিকিৎসা বিষয় নির্বাচন, সহজ বাংলায় উপস্থাপন, সংশোধন ও বিজ্ঞাপন থেকে স্বতন্ত্রতা বজায় রাখা হয়।"
+        path="/editorial-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'সম্পাদকীয় নীতিমালা (Editorial Policy)',
+            description:
+              'স্বাস্থ্য দিশার প্রমাণ-ভিত্তিক চিকিৎসা বিষয় নির্বাচন, ভাষার সহজবোধ্যতা, সম্পাদকীয় স্বাধীনতা এবং ত্রুটি সংশোধন নীতি।',
+            inLanguage: 'bn',
+            url: `${origin}/editorial-policy`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'সম্পাদকীয় নীতিমালা', item: `${origin}/editorial-policy` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'সম্পাদকীয় নীতিমালা' }]} onNavigate={onNavigate} />
 
     <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
       সম্পাদকীয় নীতিমালা (Editorial Policy)
@@ -410,16 +573,47 @@ export const EditorialPolicyPage: React.FC<InfoPageProps> = ({ onNavigate }) => 
       </p>
     </section>
   </div>
-);
+  );
+};
 
-export const MedicalReviewPolicyPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="চিকিৎসা পর্যালোচনা নীতি (Medical Review Policy) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশার প্রবন্ধ ও ২৬টি ক্যালকুলেটরের বৈজ্ঞানিক যাচাই প্রক্রিয়া ও উৎস মানদণ্ড।"
-      path="/medical-review-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা পর্যালোচনা নীতি' }]} onNavigate={onNavigate} />
+export const MedicalReviewPolicyPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="চিকিৎসা পর্যালোচনা নীতি (Medical Review Policy) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশার প্রবন্ধ ও ২৬টি ক্যালকুলেটরের বৈজ্ঞানিক যাচাই প্রক্রিয়া ও উৎস মানদণ্ড।"
+        path="/medical-review-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'MedicalWebPage',
+            name: 'চিকিৎসা পর্যালোচনা নীতি (Medical Review Policy)',
+            description:
+              'স্বাস্থ্য দিশার প্রবন্ধ ও ২৬টি ক্যালকুলেটরের বৈজ্ঞানিক যাচাই প্রক্রিয়া, সূত্র নিরীক্ষা ও বিপদচিহ্ন যাচাই মানদণ্ড।',
+            inLanguage: 'bn',
+            url: `${origin}/medical-review-policy`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'চিকিৎসা পর্যালোচনা নীতি',
+                item: `${origin}/medical-review-policy`,
+              },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা পর্যালোচনা নীতি' }]} onNavigate={onNavigate} />
 
     <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
       চিকিৎসা পর্যালোচনা নীতি (Medical Review Policy)
@@ -450,16 +644,54 @@ export const MedicalReviewPolicyPage: React.FC<InfoPageProps> = ({ onNavigate })
       </ul>
     </section>
   </div>
-);
+  );
+};
 
-export const ReferencesPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
-  <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
-    <SeoHead
-      title="তথ্যসূত্র ও চিকিৎসা উৎস (References & Sources) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশার প্রবন্ধ ও স্বাস্থ্য ক্যালকুলেটর তৈরিতে ব্যবহৃত WHO, NHS, CDC, PubMed, ICMR, ADA ও KDIGO-এর তালিকা।"
-      path="/references"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'তথ্যসূত্র ও উৎস' }]} onNavigate={onNavigate} />
+export const ReferencesPage: React.FC<InfoPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <SeoHead
+        title="তথ্যসূত্র ও চিকিৎসা উৎস (References & Sources) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশার প্রবন্ধ ও স্বাস্থ্য ক্যালকুলেটর তৈরিতে ব্যবহৃত WHO, NHS, CDC, PubMed, ICMR, ADA ও KDIGO-এর তালিকা।"
+        path="/references"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'তথ্যসূত্র ও প্রামাণ্য চিকিৎসা উৎস',
+            description:
+              'WHO, NHS, CDC, PubMed, ICMR, ADA ও KDIGO-সহ প্রামাণ্য চিকিৎসা উৎসের তালিকা।',
+            inLanguage: 'bn',
+            url: `${origin}/references`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'প্রামাণ্য চিকিৎসা ও জনস্বাস্থ্য উৎস',
+            numberOfItems: MEDICAL_SOURCES_DIRECTORY.length,
+            itemListElement: MEDICAL_SOURCES_DIRECTORY.map((src, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'MedicalOrganization',
+                name: src.name,
+                description: src.scope,
+                url: src.url,
+              },
+            })),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'তথ্যসূত্র ও উৎস', item: `${origin}/references` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'তথ্যসূত্র ও উৎস' }]} onNavigate={onNavigate} />
 
     <header className="space-y-2 pb-6 border-b border-slate-200">
       <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 font-display">
@@ -490,4 +722,5 @@ export const ReferencesPage: React.FC<InfoPageProps> = ({ onNavigate }) => (
       ))}
     </div>
   </div>
-);
+  );
+};

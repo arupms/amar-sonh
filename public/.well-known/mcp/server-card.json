@@ -1,0 +1,90 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "com.swasthyadisha/health-portal-mcp",
+    "title": "Swasthya Disha (স্বাস্থ্য দিশা)",
+    "version": "1.0.0",
+    "description": "Evidence-based Bengali health education portal covering 18 medical categories, clinical articles, and 26 validated health calculators."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp",
+    "url": "https://ais-pre-5vepfshtmtpiiny7ukwkw7-578350122808.asia-southeast1.run.app/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_health_categories",
+      "description": "Return all 18 Bengali and English health category slugs and URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "calculate_bmi",
+      "description": "Calculate Body Mass Index (BMI) in kg/m² with WHO global and South Asian / ICMR interpretation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "weightKg": {
+            "type": "number",
+            "description": "Weight in kilograms"
+          },
+          "heightCm": {
+            "type": "number",
+            "description": "Height in centimeters"
+          }
+        },
+        "required": ["weightKg", "heightCm"]
+      }
+    },
+    {
+      "name": "calculate_egfr",
+      "description": "Estimate kidney filtration rate (eGFR) using the race-free 2021 CKD-EPI creatinine equation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "creatinineMgDl": {
+            "type": "number",
+            "description": "Serum creatinine in mg/dL"
+          },
+          "age": {
+            "type": "number",
+            "description": "Adult age (18-110)"
+          },
+          "sex": {
+            "type": "string",
+            "enum": ["male", "female"]
+          }
+        },
+        "required": ["creatinineMgDl", "age", "sex"]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "swasthyadisha://categories",
+      "name": "Health Categories (18)",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "swasthyadisha://calculators",
+      "name": "Validated Health Calculators (26)",
+      "mimeType": "application/json"
+    }
+  ]
+}

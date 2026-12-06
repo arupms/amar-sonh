@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Search,
   ArrowRight,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { HEALTH_CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { CALCULATORS } from '../data/calculators';
+import { GENERAL_FAQS } from '../data/siteContent';
 import type { HealthArticle } from '../types/health';
 import { CategoryIllustration } from '../components/CategoryIllustration';
 import { AdSlot } from '../components/AdSlot';
@@ -73,19 +74,121 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   };
 
+  const homeSchemas = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+        alternateName: 'Swasthya Disha',
+        url: `${origin}/`,
+        inLanguage: 'bn',
+        description:
+          'সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা, ১৮টি স্বাস্থ্য বিভাগ ও ২৬টি স্বাস্থ্য হিসাব ক্যালকুলেটর।',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${origin}/articles?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'স্বাস্থ্য দিশা বাংলা চিকিৎসা শিক্ষা ও প্রতিরোধমূলক স্বাস্থ্যসেবা তথ্য',
+        serviceType: 'Preventive Healthcare Education & Clinical Health Calculators',
+        provider: {
+          '@type': 'MedicalOrganization',
+          name: 'Swasthya Disha (স্বাস্থ্য দিশা)',
+        },
+        areaServed: ['IN', 'BD'],
+        availableChannel: {
+          '@type': 'ServiceChannel',
+          serviceUrl: `${origin}/calculators`,
+          availableLanguage: ['Bengali', 'English'],
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'স্বাস্থ্য শিক্ষা বিভাগ ও ২৬টি স্বাস্থ্য ক্যালকুলেটর',
+          itemListElement: HEALTH_CATEGORIES.slice(0, 8).map((cat) => ({
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'INR',
+            itemOffered: {
+              '@type': 'Service',
+              name: `${cat.nameBn} (${cat.nameEn})`,
+              description: cat.shortDescBn,
+              url: `${origin}/category/${cat.slug}`,
+            },
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র (Health Calculator Centre – 26 Tools)',
+        applicationCategory: 'HealthApplication',
+        operatingSystem: 'All',
+        isAccessibleForFree: true,
+        url: `${origin}/calculators`,
+        description:
+          'WHO BMI, Mifflin-St Jeor BMR, 2021 CKD-EPI eGFR, HbA1c-eAG, Friedewald LDL ও গর্ভাবস্থার তারিখসহ ২৬টি বাংলা স্বাস্থ্য ক্যালকুলেটর।',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'বিশেষ ও সর্বশেষ বাংলা স্বাস্থ্য প্রবন্ধ',
+        itemListElement: articles.slice(0, 8).map((art, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Article',
+            headline: art.titleBn,
+            alternativeHeadline: art.subtitleEn,
+            description: art.shortIntroBn,
+            datePublished: art.publishedDate,
+            dateModified: art.lastUpdated,
+            inLanguage: 'bn',
+            url: `${origin}/articles/${art.slug}`,
+            author: {
+              '@type': 'Organization',
+              name: art.authorName,
+            },
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: GENERAL_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      },
+    ];
+  }, [articles]);
+
   return (
     <div>
       <SeoHead
         title="স্বাস্থ্য দিশা (Swasthya Disha) – সুস্থ থাকুন, সচেতন থাকুন"
         description="সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা, ১৮টি স্বাস্থ্য বিভাগ এবং ২৬টি নির্ভুল স্বাস্থ্য ক্যালকুলেটর।"
         path="/"
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
-          inLanguage: 'bn',
-          description: 'সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও স্বাস্থ্য ক্যালকুলেটর পোর্টাল।',
-        }}
+        schema={homeSchemas}
       />
 
       {/* 3. Hero Section */}
@@ -443,28 +546,57 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               ইন্টারনেটে বাংলা ভাষায় অনেক সময় যাচাইবিহীন বা বিভ্রান্তিকর স্বাস্থ্য তথ্য দেখা যায়। স্বাস্থ্য দিশা (Swasthya Disha) তৈরি হয়েছে সাধারণ মানুষ ও রোগীদের জন্য সহজ, প্রাঞ্জল বাংলায় বিশ্বস্ত চিকিৎসা-শিক্ষা পৌঁছে দিতে—যেখানে প্রতিটি প্রবন্ধ WHO, NHS, CDC, PubMed এবং ICMR-এর মতো প্রতিষ্ঠিত নির্দেশিকার ওপর ভিত্তি করে রচিত।
             </p>
-            <div className="flex flex-wrap gap-4 pt-2 text-sm">
-              <button
-                type="button"
-                onClick={() => onNavigate('/about')}
-                className="font-semibold text-sky-700 hover:underline cursor-pointer"
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-sm">
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/about');
+                }}
+                className="font-semibold text-sky-700 hover:underline"
               >
-                আমাদের সম্পর্কে বিস্তারিত →
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/editorial-policy')}
-                className="font-semibold text-slate-700 hover:underline cursor-pointer"
+                আমাদের সম্পর্কে (About) →
+              </a>
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/contact');
+                }}
+                className="font-semibold text-sky-700 hover:underline"
+              >
+                যোগাযোগ (Contact)
+              </a>
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/terms');
+                }}
+                className="font-semibold text-slate-700 hover:underline"
+              >
+                ব্যবহারের শর্তাবলী (Terms)
+              </a>
+              <a
+                href="/editorial-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/editorial-policy');
+                }}
+                className="font-semibold text-slate-700 hover:underline"
               >
                 সম্পাদকীয় নীতিমালা
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/medical-review-policy')}
-                className="font-semibold text-slate-700 hover:underline cursor-pointer"
+              </a>
+              <a
+                href="/medical-review-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/medical-review-policy');
+                }}
+                className="font-semibold text-slate-700 hover:underline"
               >
                 চিকিৎসা পর্যালোচনা নীতি
-              </button>
+              </a>
             </div>
           </div>
 

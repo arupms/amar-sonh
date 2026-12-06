@@ -44,17 +44,30 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ title, description, path, sche
     }
     link.href = canonicalUrl;
 
-    const existingDynamic = document.getElementById('dynamic-page-schema');
-    if (existingDynamic) {
-      existingDynamic.remove();
-    }
+    // Remove previous dynamic schema tags
+    document
+      .querySelectorAll('script[data-dynamic-schema="true"]')
+      .forEach((node) => node.remove());
+
     if (schema) {
-      const script = document.createElement('script');
-      script.id = 'dynamic-page-schema';
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
+      const items = Array.isArray(schema) ? schema : [schema];
+      items.forEach((item) => {
+        const script = document.createElement('script');
+        script.setAttribute('data-dynamic-schema', 'true');
+        script.type = 'application/ld+json';
+        const payload = item['@context']
+          ? item
+          : { '@context': 'https://schema.org', ...item };
+        script.textContent = JSON.stringify(payload);
+        document.head.appendChild(script);
+      });
     }
+
+    return () => {
+      document
+        .querySelectorAll('script[data-dynamic-schema="true"]')
+        .forEach((node) => node.remove());
+    };
   }, [title, description, path, schema]);
 
   return null;

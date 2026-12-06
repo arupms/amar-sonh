@@ -251,6 +251,334 @@ Sitemap: ${baseUrl}/sitemap.xml
 `);
   });
 
+  // SEP-1649 MCP Server Card Discovery
+  app.get('/.well-known/mcp/server-card.json', (req, res) => {
+    const baseUrl =
+      process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
+        ? process.env.APP_URL.replace(/\/+$/, '')
+        : `${req.protocol}://${req.get('host')}`;
+
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json({
+      $schema: 'https://static.modelcontextprotocol.io/schemas/server-card/v1.json',
+      version: '1.0',
+      protocolVersion: '2025-11-25',
+      serverInfo: {
+        name: 'com.swasthyadisha/health-portal-mcp',
+        title: 'Swasthya Disha (স্বাস্থ্য দিশা)',
+        version: '1.0.0',
+        description:
+          'Evidence-based Bengali health education portal covering 18 medical categories, clinical articles, and 26 validated health calculators.',
+      },
+      transport: {
+        type: 'streamable-http',
+        endpoint: '/mcp',
+        url: `${baseUrl}/mcp`,
+      },
+      capabilities: {
+        tools: {
+          listChanged: false,
+        },
+        resources: {
+          subscribe: false,
+          listChanged: false,
+        },
+        prompts: {
+          listChanged: false,
+        },
+      },
+      tools: [
+        {
+          name: 'list_health_categories',
+          description: 'Return all 18 Bengali and English health category slugs and URLs.',
+          inputSchema: { type: 'object', properties: {} },
+        },
+        {
+          name: 'calculate_bmi',
+          description:
+            'Calculate Body Mass Index (BMI) in kg/m² with WHO global and South Asian / ICMR interpretation.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              weightKg: { type: 'number', description: 'Weight in kilograms' },
+              heightCm: { type: 'number', description: 'Height in centimeters' },
+            },
+            required: ['weightKg', 'heightCm'],
+          },
+        },
+        {
+          name: 'calculate_egfr',
+          description:
+            'Estimate kidney filtration rate (eGFR) using the race-free 2021 CKD-EPI creatinine equation.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              creatinineMgDl: { type: 'number', description: 'Serum creatinine in mg/dL' },
+              age: { type: 'number', description: 'Adult age (18-110)' },
+              sex: { type: 'string', enum: ['male', 'female'] },
+            },
+            required: ['creatinineMgDl', 'age', 'sex'],
+          },
+        },
+      ],
+      resources: [
+        {
+          uri: 'swasthyadisha://categories',
+          name: 'Health Categories (18)',
+          mimeType: 'application/json',
+        },
+        {
+          uri: 'swasthyadisha://calculators',
+          name: 'Validated Health Calculators (26)',
+          mimeType: 'application/json',
+        },
+      ],
+    });
+  });
+
+  // Streamable HTTP MCP JSON-RPC 2.0 Endpoint
+  app.post('/mcp', (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    const { jsonrpc, id = null, method, params = {} } = req.body || {};
+    if (jsonrpc !== '2.0' || typeof method !== 'string') {
+      res.status(400).json({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32600, message: 'Invalid JSON-RPC 2.0 request' },
+      });
+      return;
+    }
+
+    if (method === 'initialize') {
+      res.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          protocolVersion: '2025-11-25',
+          capabilities: {
+            tools: { listChanged: false },
+            resources: { subscribe: false, listChanged: false },
+            prompts: { listChanged: false },
+          },
+          serverInfo: {
+            name: 'com.swasthyadisha/health-portal-mcp',
+            version: '1.0.0',
+          },
+        },
+      });
+      return;
+    }
+
+    if (method === 'ping') {
+      res.json({ jsonrpc: '2.0', id, result: {} });
+      return;
+    }
+
+    if (method === 'tools/list') {
+      res.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          tools: [
+            {
+              name: 'list_health_categories',
+              description: 'List all 18 Bengali health category paths.',
+              inputSchema: { type: 'object', properties: {} },
+            },
+            {
+              name: 'calculate_bmi',
+              description: 'Calculate BMI with WHO and South Asian classification.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  weightKg: { type: 'number' },
+                  heightCm: { type: 'number' },
+                },
+                required: ['weightKg', 'heightCm'],
+              },
+            },
+            {
+              name: 'calculate_egfr',
+              description: 'Calculate eGFR using 2021 CKD-EPI creatinine equation.',
+              inputSchema: {
+                type: 'object',
+                properties: {
+                  creatinineMgDl: { type: 'number' },
+                  age: { type: 'number' },
+                  sex: { type: 'string', enum: ['male', 'female'] },
+                },
+                required: ['creatinineMgDl', 'age', 'sex'],
+              },
+            },
+          ],
+        },
+      });
+      return;
+    }
+
+    if (method === 'tools/call') {
+      const toolName = params?.name;
+      const args = params?.arguments || {};
+      if (toolName === 'list_health_categories') {
+        res.json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify(CATEGORY_SLUGS.map((s) => `/category/${s}`)),
+              },
+            ],
+          },
+        });
+        return;
+      }
+      if (toolName === 'calculate_bmi') {
+        const w = Number(args.weightKg);
+        const h = Number(args.heightCm);
+        if (!(w > 10 && w < 350) || !(h > 60 && h < 250)) {
+          res.json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid weightKg or heightCm' },
+          });
+          return;
+        }
+        const bmi = w / Math.pow(h / 100, 2);
+        res.json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify({
+                  bmi: Number(bmi.toFixed(1)),
+                  unit: 'kg/m²',
+                  southAsianNormalRange: '18.5-22.9',
+                  whoNormalRange: '18.5-24.9',
+                  disclaimer: 'Educational estimate only, not a medical diagnosis.',
+                }),
+              },
+            ],
+          },
+        });
+        return;
+      }
+      if (toolName === 'calculate_egfr') {
+        const scr = Number(args.creatinineMgDl);
+        const age = Number(args.age);
+        const sex = args.sex === 'female' ? 'female' : 'male';
+        if (!(scr > 0.1 && scr <= 25) || !(age >= 18 && age <= 110)) {
+          res.json({
+            jsonrpc: '2.0',
+            id,
+            error: { code: -32602, message: 'Invalid creatinineMgDl or age' },
+          });
+          return;
+        }
+        const kappa = sex === 'female' ? 0.7 : 0.9;
+        const alpha = sex === 'female' ? -0.241 : -0.302;
+        const ratio = scr / kappa;
+        const egfr =
+          142 *
+          Math.pow(Math.min(ratio, 1), alpha) *
+          Math.pow(Math.max(ratio, 1), -1.2) *
+          Math.pow(0.9938, age) *
+          (sex === 'female' ? 1.012 : 1);
+        res.json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [
+              {
+                type: 'text',
+                text: JSON.stringify({
+                  egfr: Math.round(egfr),
+                  unit: 'mL/min/1.73m²',
+                  equation: '2021 CKD-EPI Creatinine (race-free)',
+                  disclaimer: 'Educational estimate only, consult a clinician.',
+                }),
+              },
+            ],
+          },
+        });
+        return;
+      }
+      res.json({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32601, message: `Unknown tool: ${toolName}` },
+      });
+      return;
+    }
+
+    if (method === 'resources/list') {
+      res.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          resources: [
+            {
+              uri: 'swasthyadisha://categories',
+              name: 'Health Categories (18)',
+              mimeType: 'application/json',
+            },
+            {
+              uri: 'swasthyadisha://calculators',
+              name: 'Validated Health Calculators (26)',
+              mimeType: 'application/json',
+            },
+          ],
+        },
+      });
+      return;
+    }
+
+    if (method === 'resources/read') {
+      const uri = params?.uri;
+      if (uri === 'swasthyadisha://categories') {
+        res.json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(CATEGORY_SLUGS) }],
+          },
+        });
+        return;
+      }
+      if (uri === 'swasthyadisha://calculators') {
+        res.json({
+          jsonrpc: '2.0',
+          id,
+          result: {
+            contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(CALCULATOR_IDS) }],
+          },
+        });
+        return;
+      }
+      res.json({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32002, message: 'Resource not found' },
+      });
+      return;
+    }
+
+    if (method === 'prompts/list') {
+      res.json({ jsonrpc: '2.0', id, result: { prompts: [] } });
+      return;
+    }
+
+    res.json({
+      jsonrpc: '2.0',
+      id,
+      error: { code: -32601, message: `Method not found: ${method}` },
+    });
+  });
+
   // Vite middleware in dev, static dist in production
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
@@ -262,13 +590,18 @@ Sitemap: ${baseUrl}/sitemap.xml
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { dotfiles: 'allow' }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
 
-  const port = Number(process.env.PORT) || 3000;
+  const portFlagIdx = process.argv.indexOf('--port');
+  const cliPort =
+    portFlagIdx !== -1 && process.argv[portFlagIdx + 1]
+      ? Number(process.argv[portFlagIdx + 1])
+      : undefined;
+  const port = cliPort || (isProd ? Number(process.env.PORT) || 3000 : 3000);
   app.listen(port, '0.0.0.0', () => {
     console.log(`Swasthya Disha server running on http://0.0.0.0:${port}`);
   });

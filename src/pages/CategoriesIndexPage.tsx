@@ -15,12 +15,50 @@ export const CategoriesIndexPage: React.FC<CategoriesIndexPageProps> = ({
   articles,
   onNavigate,
 }) => {
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const categoryIndexSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '১৮টি স্বাস্থ্য ও চিকিৎসা বিভাগ (Health Categories)',
+      description:
+        'সাধারণ স্বাস্থ্য, সার্জারি, হার্নিয়া, পিত্তপাথরি, ডায়াবেটিস, হৃদরোগ, কিডনি, নারী ও শিশু স্বাস্থ্যসহ ১৮টি স্বাস্থ্য বিভাগের বাংলা নির্দেশিকা।',
+      inLanguage: 'bn',
+      url: `${origin}/categories`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'স্বাস্থ্য দিশা ১৮টি চিকিৎসা শিক্ষা বিভাগ',
+      itemListElement: HEALTH_CATEGORIES.map((cat, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Service',
+          name: `${cat.nameBn} (${cat.nameEn})`,
+          description: cat.shortDescBn,
+          serviceType: 'Preventive Health Education',
+          url: `${origin}/category/${cat.slug}`,
+        },
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'স্বাস্থ্য বিভাগসমূহ', item: `${origin}/categories` },
+      ],
+    },
+  ];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
         title="১৮টি স্বাস্থ্য ও চিকিৎসা বিভাগ | স্বাস্থ্য দিশা (Swasthya Disha)"
         description="সাধারণ স্বাস্থ্য, সার্জারি, হার্নিয়া, পিত্তপাথরি, ডায়াবেটিস, হৃদরোগ, কিডনি, নারী ও শিশু স্বাস্থ্যসহ ১৮টি স্বাস্থ্য বিভাগের বাংলা নির্দেশিকা।"
         path="/categories"
+        schema={categoryIndexSchemas}
       />
 
       <Breadcrumb

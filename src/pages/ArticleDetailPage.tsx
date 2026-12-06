@@ -58,42 +58,89 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
     { id: 'references', label: '১০. তথ্যসূত্র ও উৎস' },
   ];
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const articleSchemas: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalWebPage',
+      name: article.titleBn,
+      headline: article.titleBn,
+      alternativeHeadline: article.subtitleEn,
+      description: article.shortIntroBn,
+      datePublished: article.publishedDate,
+      dateModified: article.lastUpdated,
+      inLanguage: 'bn',
+      url: `${origin}/articles/${article.slug}`,
+      publisher: {
+        '@type': 'MedicalOrganization',
+        name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.titleBn,
+      alternativeHeadline: article.subtitleEn,
+      description: article.shortIntroBn,
+      articleSection: category?.nameBn || 'Health Education',
+      keywords: article.keywords.join(', '),
+      datePublished: article.publishedDate,
+      dateModified: article.lastUpdated,
+      inLanguage: 'bn',
+      mainEntityOfPage: `${origin}/articles/${article.slug}`,
+      ...(article.imagePath ? { image: `${origin}${article.imagePath}` } : {}),
+      author: {
+        '@type': 'Organization',
+        name: article.authorName,
+      },
+      publisher: {
+        '@type': 'MedicalOrganization',
+        name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: category?.nameBn || 'স্বাস্থ্য বিভাগ',
+          item: `${origin}/category/${article.categorySlug}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: article.titleBn,
+          item: `${origin}/articles/${article.slug}`,
+        },
+      ],
+    },
+  ];
+
+  if (article.faqs.length > 0) {
+    articleSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: article.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
   return (
     <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
         title={`${article.titleBn} | স্বাস্থ্য দিশা`}
         description={article.shortIntroBn}
         path={`/articles/${article.slug}`}
-        schema={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'MedicalWebPage',
-            headline: article.titleBn,
-            alternativeHeadline: article.subtitleEn,
-            description: article.shortIntroBn,
-            datePublished: article.publishedDate,
-            dateModified: article.lastUpdated,
-            inLanguage: 'bn',
-            publisher: {
-              '@type': 'Organization',
-              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
-            },
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'হোম', item: '/' },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: category?.nameBn || 'স্বাস্থ্য বিভাগ',
-                item: `/category/${article.categorySlug}`,
-              },
-              { '@type': 'ListItem', position: 3, name: article.titleBn },
-            ],
-          },
-        ]}
+        schema={articleSchemas}
       />
 
       <Breadcrumb

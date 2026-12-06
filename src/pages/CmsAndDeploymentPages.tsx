@@ -122,12 +122,36 @@ export const CmsPage: React.FC<CmsPageProps> = ({
   const inputClass =
     'w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:border-sky-600 outline-none';
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
       <SeoHead
         title="সম্পাদকীয় CMS — নতুন বাংলা স্বাস্থ্য প্রবন্ধ প্রকাশ | স্বাস্থ্য দিশা"
         description="স্বাস্থ্য দিশা সম্পাদকীয় CMS প্যানেল থেকে সহজ ১০-ধাপ মেডিকেল টেমপ্লেটে নতুন বাংলা প্রবন্ধ প্রকাশ করুন।"
         path="/cms"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: 'প্রবন্ধ প্রকাশনা প্যানেল (Editorial CMS) — স্বাস্থ্য দিশা',
+            applicationCategory: 'HealthApplication',
+            operatingSystem: 'All',
+            isAccessibleForFree: true,
+            inLanguage: 'bn',
+            url: `${origin}/cms`,
+            description:
+              '১০-অংশের প্রমাণ-ভিত্তিক চিকিৎসা প্রবন্ধ টেমপ্লেট ভিত্তিক বাংলা সম্পাদকীয় প্রকাশনা টুল।',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'CMS প্রকাশনা', item: `${origin}/cms` },
+            ],
+          },
+        ]}
       />
       <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'CMS প্রকাশনা' }]} onNavigate={onNavigate} />
 
@@ -252,14 +276,39 @@ export const CmsPage: React.FC<CmsPageProps> = ({
 
 export const DeploymentGuidePage: React.FC<{ onNavigate: (path: string) => void }> = ({
   onNavigate,
-}) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="SEO, Google Search Console ও ডিপ্লয়মেন্ট নির্দেশিকা | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশার ডিপ্লয়মেন্ট, XML Sitemap, Robots.txt, Google Search Console ও Analytics সেটআপ গাইড।"
-      path="/deployment"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'SEO ও ডিপ্লয়মেন্ট গাইড' }]} onNavigate={onNavigate} />
+}) => {
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="SEO, Google Search Console ও ডিপ্লয়মেন্ট নির্দেশিকা | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশার ডিপ্লয়মেন্ট, XML Sitemap, Robots.txt, Google Search Console ও Analytics সেটআপ গাইড।"
+        path="/deployment"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'TechArticle',
+            headline: 'SEO, Analytics ও ডিপ্লয়মেন্ট নির্দেশিকা — স্বাস্থ্য দিশা',
+            description:
+              'স্বাস্থ্য দিশার ডিপ্লয়মেন্ট, XML Sitemap, Robots.txt, Google Search Console ও Analytics সেটআপ গাইড।',
+            inLanguage: 'bn',
+            url: `${origin}/deployment`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'SEO ও ডিপ্লয়মেন্ট গাইড', item: `${origin}/deployment` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'SEO ও ডিপ্লয়মেন্ট গাইড' }]} onNavigate={onNavigate} />
 
     <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
       SEO, Analytics ও ডিপ্লয়মেন্ট নির্দেশিকা
@@ -315,4 +364,5 @@ export const DeploymentGuidePage: React.FC<{ onNavigate: (path: string) => void 
       </div>
     </div>
   </div>
-);
+  );
+};

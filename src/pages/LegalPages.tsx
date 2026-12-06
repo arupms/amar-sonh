@@ -7,14 +7,46 @@ interface LegalPageProps {
   onNavigate: (path: string) => void;
 }
 
-export const MedicalDisclaimerPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশা (Swasthya Disha) পোর্টালের বাংলা ও ইংরেজি চিকিৎসা সংক্রান্ত দাবিত্যাগ ও জরুরি সতর্কবার্তা।"
-      path="/medical-disclaimer"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা দাবিত্যাগ' }]} onNavigate={onNavigate} />
+const getOrigin = () => (typeof window !== 'undefined' ? window.location.origin : '');
+
+export const MedicalDisclaimerPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশা (Swasthya Disha) পোর্টালের বাংলা ও ইংরেজি চিকিৎসা সংক্রান্ত দাবিত্যাগ ও জরুরি সতর্কবার্তা।"
+        path="/medical-disclaimer"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'MedicalWebPage',
+            name: 'চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer)',
+            description:
+              'স্বাস্থ্য দিশার প্রবন্ধ ও স্বাস্থ্য ক্যালকুলেটর সংক্রান্ত বাংলা ও ইংরেজি চিকিৎসা দাবিত্যাগ এবং জরুরি চিকিৎসা সতর্কবার্তা।',
+            inLanguage: 'bn',
+            url: `${origin}/medical-disclaimer`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'চিকিৎসা দাবিত্যাগ',
+                item: `${origin}/medical-disclaimer`,
+              },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'চিকিৎসা দাবিত্যাগ' }]} onNavigate={onNavigate} />
 
     <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
       চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer)
@@ -64,16 +96,42 @@ export const MedicalDisclaimerPage: React.FC<LegalPageProps> = ({ onNavigate }) 
       </section>
     </div>
   </div>
-);
+  );
+};
 
-export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
-    <SeoHead
-      title="গোপনীয়তা নীতি (Privacy Policy – DPDP Act 2023) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশার গোপনীয়তা নীতি—ভারতের Digital Personal Data Protection Act, 2023 অনুযায়ী ডেটা সংগ্রহ, সংরক্ষণ ও ব্যবহারকারীর অধিকার।"
-      path="/privacy-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'গোপনীয়তা নীতি' }]} onNavigate={onNavigate} />
+export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
+      <SeoHead
+        title="গোপনীয়তা নীতি (Privacy Policy – DPDP Act 2023) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশার গোপনীয়তা নীতি—ভারতের Digital Personal Data Protection Act, 2023 অনুযায়ী ডেটা সংগ্রহ, সংরক্ষণ ও ব্যবহারকারীর অধিকার।"
+        path="/privacy-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'গোপনীয়তা নীতি (Privacy Policy — DPDP Act 2023)',
+            description:
+              'স্বাস্থ্য দিশার গোপনীয়তা নীতি, Google Analytics ব্যবহার এবং DPDP Act 2023 অনুযায়ী ব্যবহারকারীর অধিকার।',
+            inLanguage: 'bn',
+            url: `${origin}/privacy-policy`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'গোপনীয়তা নীতি', item: `${origin}/privacy-policy` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'গোপনীয়তা নীতি' }]} onNavigate={onNavigate} />
 
     <header className="pb-4 border-b border-slate-200">
       <h1 className="text-3xl font-bold text-slate-900 font-display">
@@ -152,16 +210,41 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
       </section>
     ))}
   </div>
-);
+  );
+};
 
-export const TermsPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="ব্যবহারের শর্তাবলী (Terms and Conditions) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশা ওয়েবসাইট ব্যবহারের শর্তাবলী, মেধাস্বত্ব এবং সীমাবদ্ধতা।"
-      path="/terms"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'ব্যবহারের শর্তাবলী' }]} onNavigate={onNavigate} />
+export const TermsPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="ব্যবহারের শর্তাবলী (Terms and Conditions) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশা ওয়েবসাইট ব্যবহারের শর্তাবলী, মেধাস্বত্ব এবং সীমাবদ্ধতা।"
+        path="/terms"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'ব্যবহারের শর্তাবলী (Terms and Conditions)',
+            description: 'স্বাস্থ্য দিশা ওয়েবসাইট ব্যবহারের শর্তাবলী, শিক্ষামূলক সীমাবদ্ধতা ও আইনি নীতি।',
+            inLanguage: 'bn',
+            url: `${origin}/terms`,
+            publisher: {
+              '@type': 'MedicalOrganization',
+              name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'ব্যবহারের শর্তাবলী', item: `${origin}/terms` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'ব্যবহারের শর্তাবলী' }]} onNavigate={onNavigate} />
     <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
       ব্যবহারের শর্তাবলী (Terms and Conditions)
     </h1>
@@ -175,84 +258,179 @@ export const TermsPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
       <li>এই শর্তাবলী প্রযোজ্য ভারতীয় আইন অনুযায়ী পরিচালিত হবে।</li>
     </ul>
   </div>
-);
+  );
+};
 
-export const CookiePolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="কুকি নীতি (Cookie Policy) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশা ওয়েবসাইটে কুকি ব্যবহারের বিবরণ ও ব্রাউজার থেকে কুকি নিয়ন্ত্রণের উপায়।"
-      path="/cookie-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'কুকি নীতি' }]} onNavigate={onNavigate} />
-    <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
-      কুকি নীতি (Cookie Policy)
-    </h1>
-    <p>
-      কুকি হলো আপনার ব্রাউজারে সংরক্ষিত ছোট টেক্সট ফাইল যা ওয়েবসাইট সঠিকভাবে চলতে সাহায্য করে।
-    </p>
-    <ul className="list-disc pl-5 space-y-2">
-      <li><strong>প্রয়োজনীয় কুকি:</strong> সাইটের নেভিগেশন ও নিরাপত্তা বজায় রাখতে ব্যবহৃত হয়।</li>
-      <li><strong>বিশ্লেষণমূলক ও বিজ্ঞাপন কুকি (ভবিষ্যৎ প্রয়োগ):</strong> ভবিষ্যতে Google Analytics বা AdSense যুক্ত হলে ব্রাউজার সেটিংস বা সম্মতি ব্যানারের মাধ্যমে আপনি তা নিয়ন্ত্রণ বা নিষ্ক্রিয় করতে পারবেন।</li>
-    </ul>
-  </div>
-);
+export const CookiePolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="কুকি নীতি (Cookie Policy) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশা ওয়েবসাইটে কুকি ব্যবহারের বিবরণ ও ব্রাউজার থেকে কুকি নিয়ন্ত্রণের উপায়।"
+        path="/cookie-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'কুকি নীতি (Cookie Policy)',
+            description: 'স্বাস্থ্য দিশা ওয়েবসাইটে কুকি ব্যবহারের বিবরণ ও কুকি নিয়ন্ত্রণের উপায়।',
+            inLanguage: 'bn',
+            url: `${origin}/cookie-policy`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'কুকি নীতি', item: `${origin}/cookie-policy` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'কুকি নীতি' }]} onNavigate={onNavigate} />
+      <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
+        কুকি নীতি (Cookie Policy)
+      </h1>
+      <p>
+        কুকি হলো আপনার ব্রাউজারে সংরক্ষিত ছোট টেক্সট ফাইল যা ওয়েবসাইট সঠিকভাবে চলতে সাহায্য করে।
+      </p>
+      <ul className="list-disc pl-5 space-y-2">
+        <li><strong>প্রয়োজনীয় কুকি:</strong> সাইটের নেভিগেশন ও নিরাপত্তা বজায় রাখতে ব্যবহৃত হয়।</li>
+        <li><strong>বিশ্লেষণমূলক ও বিজ্ঞাপন কুকি (ভবিষ্যৎ প্রয়োগ):</strong> ভবিষ্যতে Google Analytics বা AdSense যুক্ত হলে ব্রাউজার সেটিংস বা সম্মতি ব্যানারের মাধ্যমে আপনি তা নিয়ন্ত্রণ বা নিষ্ক্রিয় করতে পারবেন।</li>
+      </ul>
+    </div>
+  );
+};
 
-export const AffiliateDisclosurePage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="অ্যাফিলিয়েট ডিসক্লোজার (Affiliate Disclosure) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশার অ্যাফিলিয়েট লিঙ্ক ও নৈতিক স্বচ্ছতা নীতি।"
-      path="/affiliate-disclosure"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'অ্যাফিলিয়েট ডিসক্লোজার' }]} onNavigate={onNavigate} />
-    <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
-      অ্যাফিলিয়েট ডিসক্লোজার (Affiliate Disclosure)
-    </h1>
-    <p>
-      স্বাস্থ্য দিশা পাঠকদের জন্য সম্পূর্ণ বিনামূল্যে চিকিৎসা শিক্ষা ও ক্যালকুলেটর সেবা প্রদান করে। সাইট পরিচালনার খরচ বহনের জন্য ভবিষ্যতে কিছু প্রাসঙ্গিক ও প্রমাণিত স্বাস্থ্য-শিক্ষা সামগ্রী বা অনুমোদিত মেডিকেল ডিভাইস (যেমন ডিজিটাল ব্লাড প্রেসার মনিটর বা গ্লুকোমিটার) সংক্রান্ত লিঙ্কে অ্যাফিলিয়েট কমিশন থাকতে পারে—যার ফলে পাঠকের কোনো অতিরিক্ত খরচ হয় না।
-    </p>
-    <p>
-      আমরা কোনো অবৈজ্ঞানিক সাপ্লিমেন্ট বা অনিবন্ধিত ওষুধের অ্যাফিলিয়েট প্রচার করি না এবং অ্যাফিলিয়েট সম্পর্ক কখনোই আমাদের সম্পাদকীয় নিরপেক্ষতাকে প্রভাবিত করে না।
-    </p>
-  </div>
-);
+export const AffiliateDisclosurePage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="অ্যাফিলিয়েট ডিসক্লোজার (Affiliate Disclosure) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশার অ্যাফিলিয়েট লিঙ্ক ও নৈতিক স্বচ্ছতা নীতি।"
+        path="/affiliate-disclosure"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'অ্যাফিলিয়েট ডিসক্লোজার (Affiliate Disclosure)',
+            description: 'স্বাস্থ্য দিশার অ্যাফিলিয়েট লিঙ্ক ও নৈতিক স্বচ্ছতা নীতি।',
+            inLanguage: 'bn',
+            url: `${origin}/affiliate-disclosure`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'অ্যাফিলিয়েট ডিসক্লোজার',
+                item: `${origin}/affiliate-disclosure`,
+              },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'অ্যাফিলিয়েট ডিসক্লোজার' }]} onNavigate={onNavigate} />
+      <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
+        অ্যাফিলিয়েট ডিসক্লোজার (Affiliate Disclosure)
+      </h1>
+      <p>
+        স্বাস্থ্য দিশা পাঠকদের জন্য সম্পূর্ণ বিনামূল্যে চিকিৎসা শিক্ষা ও ক্যালকুলেটর সেবা প্রদান করে। সাইট পরিচালনার খরচ বহনের জন্য ভবিষ্যতে কিছু প্রাসঙ্গিক ও প্রমাণিত স্বাস্থ্য-শিক্ষা সামগ্রী বা অনুমোদিত মেডিকেল ডিভাইস (যেমন ডিজিটাল ব্লাড প্রেসার মনিটর বা গ্লুকোমিটার) সংক্রান্ত লিঙ্কে অ্যাফিলিয়েট কমিশন থাকতে পারে—যার ফলে পাঠকের কোনো অতিরিক্ত খরচ হয় না।
+      </p>
+      <p>
+        আমরা কোনো অবৈজ্ঞানিক সাপ্লিমেন্ট বা অনিবন্ধিত ওষুধের অ্যাফিলিয়েট প্রচার করি না এবং অ্যাফিলিয়েট সম্পর্ক কখনোই আমাদের সম্পাদকীয় নিরপেক্ষতাকে প্রভাবিত করে না।
+      </p>
+    </div>
+  );
+};
 
-export const AdvertisingPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="বিজ্ঞাপন নীতিমালা (Advertising Policy) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশায় বিজ্ঞাপন এবং সম্পাদকীয় চিকিৎসা বিষয়বস্তুর মধ্যে কঠোর পৃথকীকরণ নীতি।"
-      path="/advertising-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'বিজ্ঞাপন নীতিমালা' }]} onNavigate={onNavigate} />
-    <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
-      বিজ্ঞাপন ও স্পনসরশিপ নীতিমালা (Advertising Policy)
-    </h1>
-    <ul className="list-disc pl-5 space-y-2.5">
-      <li><strong>সুস্পষ্ট পার্থক্য:</strong> প্রতিটি বিজ্ঞাপন (‘বিজ্ঞাপন / Advertisement’ লেবেলযুক্ত) সম্পাদকীয় স্বাস্থ্য প্রবন্ধ থেকে সম্পূর্ণ আলাদা থাকবে।</li>
-      <li><strong>সম্পাদকীয় স্বাধীনতা:</strong> কোনো বিজ্ঞাপনদাতা বা স্পনসর আমাদের নিবন্ধের বিষয়বস্তু, ক্যালকুলেটরের ফলাফল বা চিকিৎসা-শিক্ষা পরিবর্তন করতে পারবে না।</li>
-      <li><strong>নিষিদ্ধ বিজ্ঞাপন:</strong> তামাক, অ্যালকোহল, অলৌকিক রোগমুক্তির দাবি, এবং অপ্রমাণিত/ক্ষতিকর ওষুধের বিজ্ঞাপন স্বাস্থ্য দিশায় কঠোরভাবে নিষিদ্ধ।</li>
-    </ul>
-  </div>
-);
+export const AdvertisingPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="বিজ্ঞাপন নীতিমালা (Advertising Policy) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশায় বিজ্ঞাপন এবং সম্পাদকীয় চিকিৎসা বিষয়বস্তুর মধ্যে কঠোর পৃথকীকরণ নীতি।"
+        path="/advertising-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'বিজ্ঞাপন ও স্পনসরশিপ নীতিমালা (Advertising Policy)',
+            description: 'স্বাস্থ্য দিশায় বিজ্ঞাপন এবং সম্পাদকীয় চিকিৎসা বিষয়বস্তুর মধ্যে কঠোর পৃথকীকরণ নীতি।',
+            inLanguage: 'bn',
+            url: `${origin}/advertising-policy`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'বিজ্ঞাপন নীতিমালা',
+                item: `${origin}/advertising-policy`,
+              },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'বিজ্ঞাপন নীতিমালা' }]} onNavigate={onNavigate} />
+      <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
+        বিজ্ঞাপন ও স্পনসরশিপ নীতিমালা (Advertising Policy)
+      </h1>
+      <ul className="list-disc pl-5 space-y-2.5">
+        <li><strong>সুস্পষ্ট পার্থক্য:</strong> প্রতিটি বিজ্ঞাপন (‘বিজ্ঞাপন / Advertisement’ লেবেলযুক্ত) সম্পাদকীয় স্বাস্থ্য প্রবন্ধ থেকে সম্পূর্ণ আলাদা থাকবে।</li>
+        <li><strong>সম্পাদকীয় স্বাধীনতা:</strong> কোনো বিজ্ঞাপনদাতা বা স্পনসর আমাদের নিবন্ধের বিষয়বস্তু, ক্যালকুলেটরের ফলাফল বা চিকিৎসা-শিক্ষা পরিবর্তন করতে পারবে না।</li>
+        <li><strong>নিষিদ্ধ বিজ্ঞাপন:</strong> তামাক, অ্যালকোহল, অলৌকিক রোগমুক্তির দাবি, এবং অপ্রমাণিত/ক্ষতিকর ওষুধের বিজ্ঞাপন স্বাস্থ্য দিশায় কঠোরভাবে নিষিদ্ধ।</li>
+      </ul>
+    </div>
+  );
+};
 
-export const CopyrightPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
-    <SeoHead
-      title="কপিরাইট নীতি (Copyright Policy) | স্বাস্থ্য দিশা"
-      description="স্বাস্থ্য দিশা পোর্টালের কপিরাইট ও মেধাস্বত্ব সুরক্ষা নীতি।"
-      path="/copyright-policy"
-    />
-    <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'কপিরাইট নীতি' }]} onNavigate={onNavigate} />
-    <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
-      কপিরাইট নীতি (Copyright Policy)
-    </h1>
-    <p>
-      © ২০২৬ স্বাস্থ্য দিশা (Swasthya Disha)। এই ওয়েবসাইটে প্রকাশিত সকল মৌলিক বাংলা প্রবন্ধ, ক্যালকুলেটর ইন্টারফেস ও কাঠামো কপিরাইট আইন দ্বারা সুরক্ষিত।
-    </p>
-    <p>
-      ব্যক্তিগত পাঠ বা অবাণিজ্যিক শিক্ষামূলক রেফারেন্সের জন্য স্বাস্থ্য দিশার উৎস উল্লেখ করে লিঙ্ক শেয়ার করা যাবে। তবে লিখিত অনুমতি ছাড়া সম্পূর্ণ নিবন্ধ কপি করে অন্য ওয়েবসাইটে প্রকাশ করা বা বাণিজ্যিকভাবে ব্যবহার করা সম্পূর্ণ নিষিদ্ধ।
-    </p>
-  </div>
-);
+export const CopyrightPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
+  const origin = getOrigin();
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-5 text-slate-700 leading-relaxed">
+      <SeoHead
+        title="কপিরাইট নীতি (Copyright Policy) | স্বাস্থ্য দিশা"
+        description="স্বাস্থ্য দিশা পোর্টালের কপিরাইট ও মেধাস্বত্ব সুরক্ষা নীতি।"
+        path="/copyright-policy"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'কপিরাইট নীতি (Copyright Policy)',
+            description: 'স্বাস্থ্য দিশা পোর্টালের কপিরাইট ও মেধাস্বত্ব সুরক্ষা নীতি।',
+            inLanguage: 'bn',
+            url: `${origin}/copyright-policy`,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'কপিরাইট নীতি', item: `${origin}/copyright-policy` },
+            ],
+          },
+        ]}
+      />
+      <Breadcrumb items={[{ label: 'হোম', path: '/' }, { label: 'কপিরাইট নীতি' }]} onNavigate={onNavigate} />
+      <h1 className="text-3xl font-bold text-slate-900 font-display pb-4 border-b border-slate-200">
+        কপিরাইট নীতি (Copyright Policy)
+      </h1>
+      <p>
+        © ২০২৬ স্বাস্থ্য দিশা (Swasthya Disha)। এই ওয়েবসাইটে প্রকাশিত সকল মৌলিক বাংলা প্রবন্ধ, ক্যালকুলেটর ইন্টারফেস ও কাঠামো কপিরাইট আইন দ্বারা সুরক্ষিত।
+      </p>
+      <p>
+        ব্যক্তিগত পাঠ বা অবাণিজ্যিক শিক্ষামূলক রেফারেন্সের জন্য স্বাস্থ্য দিশার উৎস উল্লেখ করে লিঙ্ক শেয়ার করা যাবে। তবে লিখিত অনুমতি ছাড়া সম্পূর্ণ নিবন্ধ কপি করে অন্য ওয়েবসাইটে প্রকাশ করা বা বাণিজ্যিকভাবে ব্যবহার করা সম্পূর্ণ নিষিদ্ধ।
+      </p>
+    </div>
+  );
+};

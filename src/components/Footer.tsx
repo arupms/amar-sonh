@@ -215,11 +215,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
             © ২০২৬ স্বাস্থ্য দিশা (Swasthya Disha)। সর্বস্বত্ব সংরক্ষিত। শুধুমাত্র চিকিৎসা শিক্ষার উদ্দেশ্যে প্রকাশিত।
           </p>
-          <p>জরুরি অবস্থায় নিকটস্থ হাসপাতালের জরুরি বিভাগে যোগাযোগ করুন।</p>
+          <nav aria-label="ফুটার দ্রুত লিঙ্ক" className="flex flex-wrap items-center gap-4">
+            <a href="/about" onClick={(e) => handleLink(e, '/about')} className="hover:text-white transition-colors">
+              About
+            </a>
+            <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="hover:text-white transition-colors">
+              Contact
+            </a>
+            <a href="/terms" onClick={(e) => handleLink(e, '/terms')} className="hover:text-white transition-colors">
+              Terms
+            </a>
+            <a href="/privacy-policy" onClick={(e) => handleLink(e, '/privacy-policy')} className="hover:text-white transition-colors">
+              Privacy
+            </a>
+            <a href="/medical-disclaimer" onClick={(e) => handleLink(e, '/medical-disclaimer')} className="hover:text-white transition-colors">
+              Medical Disclaimer
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

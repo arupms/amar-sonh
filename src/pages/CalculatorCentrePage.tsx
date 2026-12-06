@@ -17,6 +17,7 @@ export const CalculatorCentrePage: React.FC<CalculatorCentrePageProps> = ({
   articles,
   onNavigate,
 }) => {
+  const isUnknownId = Boolean(selectedId && !CALCULATOR_MAP[selectedId]);
   const activeCalc = (selectedId && CALCULATOR_MAP[selectedId]) || CALCULATORS[0];
   const [groupFilter, setGroupFilter] = useState<'all' | CalculatorGroup>('all');
   const [query, setQuery] = useState('');
@@ -34,21 +35,116 @@ export const CalculatorCentrePage: React.FC<CalculatorCentrePageProps> = ({
     });
   }, [groupFilter, query]);
 
+  if (isUnknownId) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
+        <SeoHead
+          title="ক্যালকুলেটরটি খুঁজে পাওয়া যায়নি | স্বাস্থ্য দিশা"
+          description="অনুরোধকৃত স্বাস্থ্য ক্যালকুলেটরটি পাওয়া যায়নি।"
+          path={`/calculators/${selectedId}`}
+        />
+        <h1 className="text-2xl font-bold text-slate-900 font-display">
+          ক্যালকুলেটরটি খুঁজে পাওয়া যায়নি
+        </h1>
+        <button
+          type="button"
+          onClick={() => onNavigate('/calculators')}
+          className="px-5 py-2.5 text-sm font-semibold text-white bg-sky-700 rounded-lg cursor-pointer"
+        >
+          সব ২৬টি স্বাস্থ্য ক্যালকুলেটর দেখুন
+        </button>
+      </div>
+    );
+  }
+
+  const calcSchemas = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: selectedId
+          ? `${activeCalc.titleBn} (${activeCalc.titleEn})`
+          : 'স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র (২৬টি স্বাস্থ্য টুল)',
+        applicationCategory: 'HealthApplication',
+        operatingSystem: 'All',
+        isAccessibleForFree: true,
+        inLanguage: 'bn',
+        url: `${origin}${selectedId ? `/calculators/${activeCalc.id}` : '/calculators'}`,
+        description: activeCalc.shortExplanationBn,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: activeCalc.titleBn,
+        serviceType: 'Clinical Health Calculation & Educational Interpretation',
+        provider: {
+          '@type': 'MedicalOrganization',
+          name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+        },
+        areaServed: ['IN', 'BD'],
+        description: activeCalc.shortExplanationBn,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'স্বাস্থ্য দিশা ২৬টি স্বাস্থ্য ক্যালকুলেটর',
+        itemListElement: CALCULATORS.map((c, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: `${c.titleBn} (${c.titleEn})`,
+            applicationCategory: 'HealthApplication',
+            operatingSystem: 'All',
+            url: `${origin}/calculators/${c.id}`,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+          },
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'স্বাস্থ্য হিসাব ক্যালকুলেটর',
+            item: `${origin}/calculators`,
+          },
+          ...(selectedId
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: activeCalc.titleBn,
+                  item: `${origin}/calculators/${activeCalc.id}`,
+                },
+              ]
+            : []),
+        ],
+      },
+    ];
+  }, [activeCalc, selectedId]);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
         title={`${activeCalc.titleBn} | স্বাস্থ্য হিসাব ক্যালকুলেটর – স্বাস্থ্য দিশা`}
         description={`${activeCalc.shortExplanationBn} — স্বাস্থ্য দিশার ২৬টি প্রমাণ-ভিত্তিক বাংলা স্বাস্থ্য ক্যালকুলেটর।`}
         path={selectedId ? `/calculators/${activeCalc.id}` : '/calculators'}
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: `${activeCalc.titleBn} (${activeCalc.titleEn})`,
-          applicationCategory: 'HealthApplication',
-          operatingSystem: 'All',
-          inLanguage: 'bn',
-          description: activeCalc.shortExplanationBn,
-        }}
+        schema={calcSchemas}
       />
 
       <Breadcrumb
@@ -63,13 +159,17 @@ export const CalculatorCentrePage: React.FC<CalculatorCentrePageProps> = ({
       <div className="mb-8 pb-6 border-b border-slate-200">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-700 mb-2">
           <Calculator className="w-4 h-4" />
-          Health Calculators – স্বাস্থ্য হিসাব ক্যালকুলেটর (২৬টি বৈধ টুল)
+          {selectedId
+            ? `${activeCalc.titleEn} · স্বাস্থ্য হিসাব ক্যালকুলেটর`
+            : 'Health Calculators – স্বাস্থ্য হিসাব ক্যালকুলেটর (২৬টি বৈধ টুল)'}
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-2 font-display">
-          স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র
+          {selectedId ? activeCalc.titleBn : 'স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র'}
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          আন্তর্জাতিক চিকিৎসাবিজ্ঞানের বৈধতাপ্রাপ্ত সূত্র (WHO, 2021 CKD-EPI, Mifflin-St Jeor, ADAG, Friedewald, Naegele) ব্যবহার করে সহজ বাংলায় তাৎক্ষণিক ফলাফল, ব্যাখ্যা ও সীমাবদ্ধতা জানুন।
+          {selectedId
+            ? activeCalc.shortExplanationBn
+            : 'আন্তর্জাতিক চিকিৎসাবিজ্ঞানের বৈধতাপ্রাপ্ত সূত্র (WHO, 2021 CKD-EPI, Mifflin-St Jeor, ADAG, Friedewald, Naegele) ব্যবহার করে সহজ বাংলায় তাৎক্ষণিক ফলাফল, ব্যাখ্যা ও সীমাবদ্ধতা জানুন।'}
         </p>
       </div>
 
@@ -155,6 +255,7 @@ export const CalculatorCentrePage: React.FC<CalculatorCentrePageProps> = ({
             calculator={activeCalc}
             allArticles={articles}
             onNavigate={onNavigate}
+            isDetailView={Boolean(selectedId)}
           />
 
           <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-xs sm:text-sm text-amber-950">

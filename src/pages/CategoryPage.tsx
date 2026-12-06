@@ -43,19 +43,66 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
     .map((id) => CALCULATOR_MAP[id])
     .filter(Boolean);
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const categorySchemas: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${category.nameBn} (${category.nameEn})`,
+      description: category.seoDescription,
+      inLanguage: 'bn',
+      url: `${origin}/category/${category.slug}`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `${category.nameBn} স্বাস্থ্য শিক্ষা ও সচেতনতা`,
+      serviceType: `${category.nameEn} Health Education`,
+      description: category.introBn,
+      provider: {
+        '@type': 'MedicalOrganization',
+        name: 'স্বাস্থ্য দিশা (Swasthya Disha)',
+      },
+      areaServed: ['IN', 'BD'],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'স্বাস্থ্য বিভাগ', item: `${origin}/categories` },
+        { '@type': 'ListItem', position: 3, name: category.nameBn, item: `${origin}/category/${category.slug}` },
+      ],
+    },
+  ];
+
+  if (categoryArticles.length > 0) {
+    categorySchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${category.nameBn} বিষয়ক প্রবন্ধ`,
+      itemListElement: categoryArticles.map((art, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Article',
+          headline: art.titleBn,
+          description: art.shortIntroBn,
+          datePublished: art.publishedDate,
+          dateModified: art.lastUpdated,
+          url: `${origin}/articles/${art.slug}`,
+        },
+      })),
+    });
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
         title={category.seoTitle}
         description={category.seoDescription}
         path={`/category/${category.slug}`}
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: `${category.nameBn} (${category.nameEn})`,
-          description: category.seoDescription,
-          inLanguage: 'bn',
-        }}
+        schema={categorySchemas}
       />
 
       <Breadcrumb

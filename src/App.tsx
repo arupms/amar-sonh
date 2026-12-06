@@ -161,8 +161,8 @@ export default function App() {
         />
       );
     }
-    if (cleanPath === '/about') return <AboutPage onNavigate={navigate} />;
-    if (cleanPath === '/contact') return <ContactPage onNavigate={navigate} />;
+    if (cleanPath === '/about' || cleanPath === '/about-us') return <AboutPage onNavigate={navigate} />;
+    if (cleanPath === '/contact' || cleanPath === '/contact-us') return <ContactPage onNavigate={navigate} />;
     if (cleanPath === '/news') return <NewsPage onNavigate={navigate} />;
     if (cleanPath === '/faq') return <FaqPage onNavigate={navigate} />;
     if (cleanPath === '/editorial-policy') return <EditorialPolicyPage onNavigate={navigate} />;
@@ -171,8 +171,14 @@ export default function App() {
     if (cleanPath === '/medical-disclaimer' || cleanPath === '/disclaimer') {
       return <MedicalDisclaimerPage onNavigate={navigate} />;
     }
-    if (cleanPath === '/privacy-policy') return <PrivacyPolicyPage onNavigate={navigate} />;
-    if (cleanPath === '/terms') return <TermsPage onNavigate={navigate} />;
+    if (cleanPath === '/privacy-policy' || cleanPath === '/privacy') return <PrivacyPolicyPage onNavigate={navigate} />;
+    if (
+      cleanPath === '/terms' ||
+      cleanPath === '/terms-and-conditions' ||
+      cleanPath === '/terms-of-service'
+    ) {
+      return <TermsPage onNavigate={navigate} />;
+    }
     if (cleanPath === '/cookie-policy') return <CookiePolicyPage onNavigate={navigate} />;
     if (cleanPath === '/affiliate-disclosure') return <AffiliateDisclosurePage onNavigate={navigate} />;
     if (cleanPath === '/advertising-policy') return <AdvertisingPolicyPage onNavigate={navigate} />;

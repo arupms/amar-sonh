@@ -6,6 +6,7 @@ interface CalculatorEngineProps {
   calculator: CalculatorMeta;
   allArticles: HealthArticle[];
   onNavigate: (path: string) => void;
+  isDetailView?: boolean;
 }
 
 interface CalcResult {
@@ -35,6 +36,7 @@ export const CalculatorEngine: React.FC<CalculatorEngineProps> = ({
   calculator,
   allArticles,
   onNavigate,
+  isDetailView = false,
 }) => {
   // Shared flexible form state
   const [sex, setSex] = useState<'male' | 'female'>('male');
@@ -882,11 +884,13 @@ export const CalculatorEngine: React.FC<CalculatorEngineProps> = ({
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
-      <div className="border-b border-slate-200 pb-5 mb-6">
-        <p className="text-xs font-medium text-sky-700 mb-1">{calculator.titleEn}</p>
-        <h2 className="text-2xl font-bold text-slate-900 mb-2">{calculator.titleBn}</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">{calculator.shortExplanationBn}</p>
-      </div>
+      {!isDetailView && (
+        <div className="border-b border-slate-200 pb-5 mb-6">
+          <p className="text-xs font-medium text-sky-700 mb-1">{calculator.titleEn}</p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">{calculator.titleBn}</h2>
+          <p className="text-sm text-slate-600 leading-relaxed">{calculator.shortExplanationBn}</p>
+        </div>
+      )}
 
       <form onSubmit={calculate} className="space-y-5">
         {/* Conditional Inputs per calculator ID */}

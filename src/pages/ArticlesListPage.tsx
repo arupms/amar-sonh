@@ -32,12 +32,55 @@ export const ArticlesListPage: React.FC<ArticlesListPageProps> = ({
     });
   }, [articles, selectedCategory, query]);
 
+  const articlesListSchemas = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'বাংলা স্বাস্থ্য প্রবন্ধ সংকলন',
+        description:
+          'ডায়াবেটিস, হৃদরোগ, সার্জারি, পিত্তপাথরি, কিডনি, নারী ও শিশু স্বাস্থ্য বিষয়ক প্রমাণ-ভিত্তিক বাংলা প্রবন্ধ।',
+        inLanguage: 'bn',
+        url: `${origin}/articles`,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'প্রমাণ-ভিত্তিক বাংলা স্বাস্থ্য প্রবন্ধসমূহ',
+        itemListElement: filtered.map((art, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Article',
+            headline: art.titleBn,
+            alternativeHeadline: art.subtitleEn,
+            description: art.shortIntroBn,
+            datePublished: art.publishedDate,
+            dateModified: art.lastUpdated,
+            url: `${origin}/articles/${art.slug}`,
+            author: { '@type': 'Organization', name: art.authorName },
+          },
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'হোম', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'স্বাস্থ্য প্রবন্ধ', item: `${origin}/articles` },
+        ],
+      },
+    ];
+  }, [filtered]);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
         title="বাংলা স্বাস্থ্য প্রবন্ধ সংকলন | স্বাস্থ্য দিশা (Swasthya Disha)"
         description="ডায়াবেটিস, হৃদরোগ, সার্জারি, পিত্তপাথরি, কিডনি, নারী ও শিশু স্বাস্থ্য বিষয়ক প্রমাণ-ভিত্তিক বাংলা প্রবন্ধ পড়ুন।"
         path="/articles"
+        schema={articlesListSchemas}
       />
 
       <Breadcrumb
