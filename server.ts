@@ -96,6 +96,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'sleep-hygiene-mental-stress-bengali',
   'fungal-infection-steroid-cream-warning',
   'annual-preventive-health-checkup-guide',
+  'stomach-cancer-symptoms-treatment-bengali',
 ];
 
 async function startServer() {

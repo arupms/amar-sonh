@@ -47,6 +47,8 @@ export interface HealthArticle {
   slug: string;
   titleBn: string;
   subtitleEn: string;
+  seoTitleBn?: string;
+  seoDescriptionBn?: string;
   categorySlug: CategorySlug;
   shortIntroBn: string;
   imagePath?: string;
@@ -70,6 +72,19 @@ export interface HealthArticle {
     whenToSeeDoctor: string[];
     prevention: string[];
   };
+  stageTable?: {
+    title: string;
+    headers: [string, string];
+    rows: [string, string][];
+    note?: string;
+  };
+  additionalGuidance?: {
+    title: string;
+    intro?: string;
+    bullets: string[];
+    footer?: string;
+  }[];
+  closingNoteBn?: string;
   faqs: ArticleFaq[];
   references: ArticleReference[];
   relatedArticleSlugs: string[];

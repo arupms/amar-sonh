@@ -58,15 +58,18 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
     { id: 'references', label: '১০. তথ্যসূত্র ও উৎস' },
   ];
 
+  const seoTitle = article.seoTitleBn || article.titleBn;
+  const seoDescription = article.seoDescriptionBn || article.shortIntroBn;
+
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const articleSchemas: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'MedicalWebPage',
-      name: article.titleBn,
+      name: seoTitle,
       headline: article.titleBn,
       alternativeHeadline: article.subtitleEn,
-      description: article.shortIntroBn,
+      description: seoDescription,
       datePublished: article.publishedDate,
       dateModified: article.lastUpdated,
       inLanguage: 'bn',
@@ -81,7 +84,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       '@type': 'Article',
       headline: article.titleBn,
       alternativeHeadline: article.subtitleEn,
-      description: article.shortIntroBn,
+      description: seoDescription,
       articleSection: category?.nameBn || 'Health Education',
       keywords: article.keywords.join(', '),
       datePublished: article.publishedDate,
@@ -137,8 +140,8 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   return (
     <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
-        title={`${article.titleBn} | স্বাস্থ্য দিশা`}
-        description={article.shortIntroBn}
+        title={`${seoTitle} | স্বাস্থ্য দিশা`}
+        description={seoDescription}
         path={`/articles/${article.slug}`}
         schema={articleSchemas}
       />
@@ -290,6 +293,35 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                   <li key={i}>{item}</li>
                 ))}
               </ul>
+
+              {article.stageTable && (
+                <div className="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">{article.stageTable.title}</h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-300 text-slate-900">
+                          <th className="py-2 pr-4 font-semibold">{article.stageTable.headers[0]}</th>
+                          <th className="py-2 font-semibold">{article.stageTable.headers[1]}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 text-slate-700">
+                        {article.stageTable.rows.map(([stage, meaning], idx) => (
+                          <tr key={idx}>
+                            <td className="py-2.5 pr-4 font-semibold text-sky-900 whitespace-nowrap">
+                              {stage}
+                            </td>
+                            <td className="py-2.5">{meaning}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {article.stageTable.note && (
+                    <p className="text-xs sm:text-sm text-slate-600">{article.stageTable.note}</p>
+                  )}
+                </div>
+              )}
             </section>
 
             <section id="treatment">
@@ -328,6 +360,30 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                 ))}
               </ul>
             </section>
+
+            {article.additionalGuidance && article.additionalGuidance.length > 0 && (
+              <div className="space-y-6 pt-2">
+                {article.additionalGuidance.map((block, idx) => (
+                  <section
+                    key={idx}
+                    className="p-5 sm:p-6 bg-sky-50/50 border border-sky-200 rounded-xl space-y-3"
+                  >
+                    <h2 className="text-xl font-bold text-slate-900">{block.title}</h2>
+                    {block.intro && <p className="text-sm sm:text-base text-slate-700">{block.intro}</p>}
+                    <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-800">
+                      {block.bullets.map((b, bIdx) => (
+                        <li key={bIdx}>{b}</li>
+                      ))}
+                    </ul>
+                    {block.footer && (
+                      <p className="text-sm text-slate-700 pt-1 border-t border-sky-200/70">
+                        {block.footer}
+                      </p>
+                    )}
+                  </section>
+                ))}
+              </div>
+            )}
 
             {article.faqs.length > 0 && (
               <section id="faq" className="pt-4 border-t border-slate-200">
@@ -372,8 +428,17 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
               </ul>
             </section>
 
+            {article.closingNoteBn && (
+              <section className="p-5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+                <h2 className="text-lg font-bold text-emerald-950">শেষ কথা</h2>
+                <p className="text-sm sm:text-base text-emerald-950 leading-relaxed">
+                  {article.closingNoteBn}
+                </p>
+              </section>
+            )}
+
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 leading-relaxed">
-              চিকিৎসা দাবিত্যাগ: এই প্রবন্ধটি শুধুমাত্র সাধারণ স্বাস্থ্য সচেতনতা ও শিক্ষামূলক উদ্দেশ্যে প্রকাশিত। এটি কোনো নিবন্ধিত চিকিৎসকের সরাসরি পরামর্শ, রোগ নির্ণয় বা চিকিৎসার বিকল্প নয়।
+              সতর্কীকরণ ও চিকিৎসা দাবিত্যাগ: এই লেখাটি শুধুমাত্র সাধারণ স্বাস্থ্য সচেতনতা ও শিক্ষামূলক উদ্দেশ্যে প্রকাশিত। এটি কোনো নিবন্ধিত চিকিৎসকের সরাসরি পরামর্শ, রোগ নির্ণয় বা চিকিৎসার বিকল্প নয়।
             </div>
           </div>
         </div>
