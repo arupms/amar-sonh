@@ -580,6 +580,119 @@ Sitemap: ${baseUrl}/sitemap.xml
     });
   });
 
+  const ROUTE_SEO_META: Record<string, { title: string; h1: string; description: string }> = {
+    '/': {
+      title: 'স্বাস্থ্য দিশা (Swasthya Disha) – সুস্থ থাকুন, সচেতন থাকুন',
+      h1: 'স্বাস্থ্য সম্পর্কে সঠিক তথ্য জানুন, সুস্থ থাকুন',
+      description:
+        'সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা, রোগ সচেতনতা, প্রতিরোধমূলক স্বাস্থ্যসেবা এবং ২৬টি নির্ভুল স্বাস্থ্য ক্যালকুলেটর — স্বাস্থ্য দিশা।',
+    },
+    '/about': {
+      title: 'আমাদের সম্পর্কে (About Us) | স্বাস্থ্য দিশা',
+      h1: 'আমাদের সম্পর্কে: স্বাস্থ্য দিশা (Swasthya Disha)',
+      description:
+        'স্বাস্থ্য দিশা (Swasthya Disha) — বাংলাভাষী সাধারণ মানুষ ও রোগীদের জন্য সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও স্বাস্থ্য ক্যালকুলেটর পোর্টাল।',
+    },
+    '/about-us': {
+      title: 'আমাদের সম্পর্কে (About Us) | স্বাস্থ্য দিশা',
+      h1: 'আমাদের সম্পর্কে: স্বাস্থ্য দিশা (Swasthya Disha)',
+      description:
+        'স্বাস্থ্য দিশা (Swasthya Disha) — বাংলাভাষী সাধারণ মানুষ ও রোগীদের জন্য সহজ বাংলায় প্রমাণ-ভিত্তিক চিকিৎসা শিক্ষা ও স্বাস্থ্য ক্যালকুলেটর পোর্টাল।',
+    },
+    '/contact': {
+      title: 'যোগাযোগ (Contact Us) | স্বাস্থ্য দিশা',
+      h1: 'যোগাযোগ করুন',
+      description:
+        'স্বাস্থ্য দিশা সম্পাদকীয় দলের সাথে যোগাযোগ করুন—মতামত, তথ্য সংশোধন বা শিক্ষামূলক পরামর্শ পাঠান।',
+    },
+    '/contact-us': {
+      title: 'যোগাযোগ (Contact Us) | স্বাস্থ্য দিশা',
+      h1: 'যোগাযোগ করুন',
+      description:
+        'স্বাস্থ্য দিশা সম্পাদকীয় দলের সাথে যোগাযোগ করুন—মতামত, তথ্য সংশোধন বা শিক্ষামূলক পরামর্শ পাঠান।',
+    },
+    '/terms': {
+      title: 'ব্যবহারের শর্তাবলী (Terms and Conditions) | স্বাস্থ্য দিশা',
+      h1: 'ব্যবহারের শর্তাবলী (Terms and Conditions)',
+      description: 'স্বাস্থ্য দিশা ওয়েবসাইট ব্যবহারের শর্তাবলী, মেধাস্বত্ব এবং সীমাবদ্ধতা।',
+    },
+    '/privacy-policy': {
+      title: 'গোপনীয়তা নীতি (Privacy Policy – DPDP Act 2023) | স্বাস্থ্য দিশা',
+      h1: 'গোপনীয়তা নীতি (Privacy Policy)',
+      description:
+        'স্বাস্থ্য দিশার গোপনীয়তা নীতি (Privacy Policy)—DPDP Act 2023 অনুযায়ী ডেটা সংগ্রহ, Google Analytics (G-KLF6NSBY8P), কুকি ও ব্যবহারকারীর অধিকার।',
+    },
+    '/privacy': {
+      title: 'গোপনীয়তা নীতি (Privacy Policy – DPDP Act 2023) | স্বাস্থ্য দিশা',
+      h1: 'গোপনীয়তা নীতি (Privacy Policy)',
+      description:
+        'স্বাস্থ্য দিশার গোপনীয়তা নীতি (Privacy Policy)—DPDP Act 2023 অনুযায়ী ডেটা সংগ্রহ, Google Analytics (G-KLF6NSBY8P), কুকি ও ব্যবহারকারীর অধিকার।',
+    },
+    '/medical-disclaimer': {
+      title: 'চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer) | স্বাস্থ্য দিশা',
+      h1: 'চিকিৎসা সংক্রান্ত দাবিত্যাগ (Medical Disclaimer)',
+      description: 'স্বাস্থ্য দিশা পোর্টালের বাংলা ও ইংরেজি চিকিৎসা সংক্রান্ত দাবিত্যাগ ও জরুরি সতর্কবার্তা।',
+    },
+    '/categories': {
+      title: '১৮টি স্বাস্থ্য ও চিকিৎসা বিভাগ | স্বাস্থ্য দিশা',
+      h1: 'সকল স্বাস্থ্য ও চিকিৎসা বিভাগ (১৮টি)',
+      description: 'সাধারণ স্বাস্থ্য, সার্জারি, ডায়াবেটিস, হৃদরোগ, কিডনি, নারী ও শিশু স্বাস্থ্যসহ ১৮টি বিভাগ।',
+    },
+    '/calculators': {
+      title: 'স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র (২৬টি) | স্বাস্থ্য দিশা',
+      h1: 'স্বাস্থ্য হিসাব ক্যালকুলেটর কেন্দ্র (Health Calculators)',
+      description: 'BMI, BMR, ডায়াবেটিস, হৃদরোগ, কিডনি eGFR ও নারী স্বাস্থ্যসহ ২৬টি বৈধ স্বাস্থ্য ক্যালকুলেটর।',
+    },
+    '/articles': {
+      title: 'সকল স্বাস্থ্য প্রবন্ধ ও চিকিৎসা গাইড | স্বাস্থ্য দিশা',
+      h1: 'স্বাস্থ্য প্রবন্ধ ও প্রমাণ-ভিত্তিক চিকিৎসা গাইড',
+      description: 'রোগের কারণ, লক্ষণ, পরীক্ষা, চিকিৎসা ও প্রতিরোধ নিয়ে সহজ বাংলায় প্রবন্ধসমূহ।',
+    },
+    '/articles/stomach-cancer-symptoms-treatment-bengali': {
+      title: 'পাকস্থলীর ক্যান্সার: লক্ষণ, কারণ ও চিকিৎসা | স্বাস্থ্য দিশা',
+      h1: 'পাকস্থলীর ক্যান্সার: লক্ষণ, কারণ, চিকিৎসা ও প্রতিরোধ',
+      description:
+        'পাকস্থলীর ক্যান্সারের প্রাথমিক লক্ষণ, কারণ, পরীক্ষা, স্টেজ, চিকিৎসা ও প্রতিরোধের উপায় সহজ বাংলায় জানুন। কখন ডাক্তার দেখাবেন?',
+    },
+    '/news': {
+      title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
+      h1: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট',
+      description: 'WHO, ICMR, KDIGO ও CDC-এর সর্বশেষ জনস্বাস্থ্য নির্দেশিকা এবং চিকিৎসা আপডেট।',
+    },
+    '/faq': {
+      title: 'সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ) | স্বাস্থ্য দিশা',
+      h1: 'সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)',
+      description: 'স্বাস্থ্য দিশা পোর্টাল, ক্যালকুলেটর ও ব্যবহারবিধি নিয়ে সাধারণ প্রশ্নোত্তর।',
+    },
+  };
+
+  const escapeHtml = (str: string) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const injectRouteHtmlMeta = (html: string, reqPath: string) => {
+    const cleanPath = reqPath.replace(/\/+$/, '') || '/';
+    const meta = ROUTE_SEO_META[cleanPath] || {
+      title: ROUTE_SEO_META['/'].title,
+      h1: ROUTE_SEO_META['/'].h1,
+      description: ROUTE_SEO_META['/'].description,
+    };
+    const safeTitle = escapeHtml(meta.title);
+    const safeH1 = escapeHtml(meta.h1);
+    const safeDesc = escapeHtml(meta.description);
+
+    return html
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+      .replace(
+        /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/i,
+        `<meta name="description" content="${safeDesc}" />`
+      )
+      .replace(/<h1>[\s\S]*?<\/h1>/i, `<h1>${safeH1}</h1>`);
+  };
+
   // Vite middleware in dev, static dist in production
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
@@ -588,12 +701,44 @@ Sitemap: ${baseUrl}/sitemap.xml
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    app.get('*', async (req, res, next) => {
+      const reqPath = req.path || '/';
+      const accept = req.headers.accept || '';
+      const isAssetOrApi =
+        reqPath.startsWith('/api/') ||
+        reqPath.startsWith('/mcp') ||
+        reqPath.startsWith('/.well-known/') ||
+        reqPath.startsWith('/src/') ||
+        reqPath.startsWith('/@') ||
+        reqPath.startsWith('/node_modules/') ||
+        /\.[a-zA-Z0-9]+$/.test(reqPath);
+
+      const wantsHtml = !accept || accept.includes('text/html') || accept.includes('*/*');
+      if (isAssetOrApi || !wantsHtml) {
+        next();
+        return;
+      }
+
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        const seoHtml = injectRouteHtmlMeta(rawHtml, reqPath);
+        const transformed = await vite.transformIndexHtml(req.originalUrl, seoHtml);
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(transformed);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { dotfiles: 'allow' }));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.use(express.static(distDir, { dotfiles: 'allow', index: false }));
+    app.get('*', (req, res) => {
+      const rawHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+      const seoHtml = injectRouteHtmlMeta(rawHtml, req.path || '/');
+      res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(seoHtml);
     });
   }
 
