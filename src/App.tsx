@@ -151,6 +151,15 @@ export default function App() {
     if (cleanPath === '/articles') {
       return <ArticlesListPage articles={articles} onNavigate={navigate} />;
     }
+    if (cleanPath === '/breast-cancer-symptoms-treatment-bengali') {
+      return (
+        <ArticleDetailPage
+          slug="breast-cancer-symptoms-treatment-bengali"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

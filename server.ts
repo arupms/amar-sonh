@@ -97,6 +97,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'fungal-infection-steroid-cream-warning',
   'annual-preventive-health-checkup-guide',
   'stomach-cancer-symptoms-treatment-bengali',
+  'breast-cancer-symptoms-treatment-bengali',
 ];
 
 async function startServer() {
@@ -653,6 +654,18 @@ Sitemap: ${baseUrl}/sitemap.xml
       h1: 'পাকস্থলীর ক্যান্সার: লক্ষণ, কারণ, চিকিৎসা ও প্রতিরোধ',
       description:
         'পাকস্থলীর ক্যান্সারের প্রাথমিক লক্ষণ, কারণ, পরীক্ষা, স্টেজ, চিকিৎসা ও প্রতিরোধের উপায় সহজ বাংলায় জানুন। কখন ডাক্তার দেখাবেন?',
+    },
+    '/articles/breast-cancer-symptoms-treatment-bengali': {
+      title: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা | স্বাস্থ্য দিশা',
+      h1: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      description:
+        'স্তন ক্যান্সারের লক্ষণ, কারণ, ঝুঁকি, নিজে স্তন পরীক্ষা, ম্যামোগ্রাফি ও আধুনিক চিকিৎসা সম্পর্কে সহজ বাংলায় জানুন।',
+    },
+    '/breast-cancer-symptoms-treatment-bengali': {
+      title: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা | স্বাস্থ্য দিশা',
+      h1: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      description:
+        'স্তন ক্যান্সারের লক্ষণ, কারণ, ঝুঁকি, নিজে স্তন পরীক্ষা, ম্যামোগ্রাফি ও আধুনিক চিকিৎসা সম্পর্কে সহজ বাংলায় জানুন।',
     },
     '/news': {
       title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
