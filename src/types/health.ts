@@ -72,10 +72,16 @@ export interface HealthArticle {
     whenToSeeDoctor: string[];
     prevention: string[];
   };
+  typesTable?: {
+    title: string;
+    headers: string[];
+    rows: string[][];
+    note?: string;
+  };
   stageTable?: {
     title: string;
-    headers: [string, string];
-    rows: [string, string][];
+    headers: string[];
+    rows: string[][];
     note?: string;
   };
   additionalGuidance?: {

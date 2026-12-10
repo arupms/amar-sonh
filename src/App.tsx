@@ -160,6 +160,15 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/thyroid-cancer-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="thyroid-cancer-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

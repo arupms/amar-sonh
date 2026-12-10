@@ -140,7 +140,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   return (
     <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <SeoHead
-        title={`${seoTitle} | স্বাস্থ্য দিশা`}
+        title={article.seoTitleBn || `${article.titleBn} | স্বাস্থ্য দিশা`}
         description={seoDescription}
         path={`/articles/${article.slug}`}
         schema={articleSchemas}
@@ -249,6 +249,44 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                   <p key={i}>{p}</p>
                 ))}
               </div>
+
+              {article.typesTable && (
+                <div className="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">{article.typesTable.title}</h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-300 text-slate-900">
+                          {article.typesTable.headers.map((hdr, hIdx) => (
+                            <th key={hIdx} className="py-2 pr-4 font-semibold">
+                              {hdr}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 text-slate-700">
+                        {article.typesTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx}>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`py-2.5 pr-4 ${
+                                  cIdx === 0 ? 'font-semibold text-sky-900 whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {article.typesTable.note && (
+                    <p className="text-xs sm:text-sm text-slate-600">{article.typesTable.note}</p>
+                  )}
+                </div>
+              )}
             </section>
 
             <section id="causes">
