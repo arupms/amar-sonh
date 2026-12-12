@@ -78,8 +78,22 @@ export interface HealthArticle {
     rows: string[][];
     note?: string;
   };
+  screeningTable?: {
+    title: string;
+    intro?: string;
+    headers: string[];
+    rows: string[][];
+    note?: string;
+  };
   stageTable?: {
     title: string;
+    headers: string[];
+    rows: string[][];
+    note?: string;
+  };
+  treatmentTable?: {
+    title: string;
+    intro?: string;
     headers: string[];
     rows: string[][];
     note?: string;

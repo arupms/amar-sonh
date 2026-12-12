@@ -169,6 +169,24 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/colon-cancer-symptoms-treatment-bengali') {
+      return (
+        <ArticleDetailPage
+          slug="colon-cancer-symptoms-treatment-bengali"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
+    if (cleanPath === '/gerd-symptoms-causes-treatment-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="gerd-symptoms-causes-treatment-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

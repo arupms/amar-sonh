@@ -332,6 +332,47 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                 ))}
               </ul>
 
+              {article.screeningTable && (
+                <div className="mt-6 bg-sky-50/50 border border-sky-200 rounded-xl p-5 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">{article.screeningTable.title}</h3>
+                  {article.screeningTable.intro && (
+                    <p className="text-sm text-slate-700">{article.screeningTable.intro}</p>
+                  )}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-sky-300 text-slate-900">
+                          {article.screeningTable.headers.map((hdr, hIdx) => (
+                            <th key={hIdx} className="py-2 pr-4 font-semibold">
+                              {hdr}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-sky-200/70 text-slate-700">
+                        {article.screeningTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx}>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`py-2.5 pr-4 ${
+                                  cIdx === 0 ? 'font-semibold text-sky-900 whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {article.screeningTable.note && (
+                    <p className="text-xs sm:text-sm text-slate-600">{article.screeningTable.note}</p>
+                  )}
+                </div>
+              )}
+
               {article.stageTable && (
                 <div className="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
                   <h3 className="text-lg font-bold text-slate-900">{article.stageTable.title}</h3>
@@ -339,17 +380,26 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                     <table className="w-full text-sm text-left border-collapse">
                       <thead>
                         <tr className="border-b border-slate-300 text-slate-900">
-                          <th className="py-2 pr-4 font-semibold">{article.stageTable.headers[0]}</th>
-                          <th className="py-2 font-semibold">{article.stageTable.headers[1]}</th>
+                          {article.stageTable.headers.map((hdr, hIdx) => (
+                            <th key={hIdx} className="py-2 pr-4 font-semibold">
+                              {hdr}
+                            </th>
+                          ))}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 text-slate-700">
-                        {article.stageTable.rows.map(([stage, meaning], idx) => (
+                        {article.stageTable.rows.map((row, idx) => (
                           <tr key={idx}>
-                            <td className="py-2.5 pr-4 font-semibold text-sky-900 whitespace-nowrap">
-                              {stage}
-                            </td>
-                            <td className="py-2.5">{meaning}</td>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`py-2.5 pr-4 ${
+                                  cIdx === 0 ? 'font-semibold text-sky-900 whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
                           </tr>
                         ))}
                       </tbody>
@@ -371,6 +421,49 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                   <li key={i}>{item}</li>
                 ))}
               </ul>
+
+              {article.treatmentTable && (
+                <div className="mt-6 bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">{article.treatmentTable.title}</h3>
+                  {article.treatmentTable.intro && (
+                    <p className="text-sm text-slate-700">{article.treatmentTable.intro}</p>
+                  )}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-300 text-slate-900">
+                          {article.treatmentTable.headers.map((hdr, hIdx) => (
+                            <th key={hIdx} className="py-2 pr-4 font-semibold">
+                              {hdr}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 text-slate-700">
+                        {article.treatmentTable.rows.map((row, rIdx) => (
+                          <tr key={rIdx}>
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`py-2.5 pr-4 ${
+                                  cIdx === 0 ? 'font-semibold text-sky-900 whitespace-nowrap' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {article.treatmentTable.note && (
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {article.treatmentTable.note}
+                    </p>
+                  )}
+                </div>
+              )}
             </section>
 
             <section
