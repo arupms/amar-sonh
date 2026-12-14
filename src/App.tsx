@@ -187,6 +187,15 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/covid-19-pj21-perijove-variant-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="covid-19-pj21-perijove-variant-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

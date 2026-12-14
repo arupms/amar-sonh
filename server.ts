@@ -101,6 +101,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'thyroid-cancer-bangla',
   'colon-cancer-symptoms-treatment-bengali',
   'gerd-symptoms-causes-treatment-bangla',
+  'covid-19-pj21-perijove-variant-bangla',
 ];
 
 async function startServer() {
@@ -705,6 +706,18 @@ Sitemap: ${baseUrl}/sitemap.xml
       h1: 'GERD (গার্ড) কী? লক্ষণ, কারণ, চিকিৎসা ও ঘরোয়া সতর্কতা',
       description:
         'GERD বা অ্যাসিড রিফ্লাক্স রোগের লক্ষণ, কারণ, পরীক্ষা, চিকিৎসা, কী খাবেন না এবং কখন ডাক্তার দেখাবেন, জানুন সহজ বাংলায়।',
+    },
+    '/articles/covid-19-pj21-perijove-variant-bangla': {
+      title: 'PJ.2.1 (পেরিজোভ) কোভিড ভ্যারিয়েন্ট: লক্ষণ ও সতর্কতা',
+      h1: 'COVID-19 PJ.2.1 ভ্যারিয়েন্ট: লক্ষণ, ঝুঁকি ও সতর্কতা',
+      description:
+        'নতুন কোভিড-১৯ ভ্যারিয়েন্ট PJ.2.1 বা পেরিজোভ কী? লক্ষণ, ঝুঁকি, টিকা, ভারতের পরিস্থিতি ও প্রতিরোধের উপায় জানুন বাংলায়।',
+    },
+    '/covid-19-pj21-perijove-variant-bangla': {
+      title: 'PJ.2.1 (পেরিজোভ) কোভিড ভ্যারিয়েন্ট: লক্ষণ ও সতর্কতা',
+      h1: 'COVID-19 PJ.2.1 ভ্যারিয়েন্ট: লক্ষণ, ঝুঁকি ও সতর্কতা',
+      description:
+        'নতুন কোভিড-১৯ ভ্যারিয়েন্ট PJ.2.1 বা পেরিজোভ কী? লক্ষণ, ঝুঁকি, টিকা, ভারতের পরিস্থিতি ও প্রতিরোধের উপায় জানুন বাংলায়।',
     },
     '/news': {
       title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
