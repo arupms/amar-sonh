@@ -205,6 +205,15 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/laparoscopic-appendectomy-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="laparoscopic-appendectomy-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (
