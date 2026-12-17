@@ -196,6 +196,15 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/laparoscopic-cholecystectomy-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="laparoscopic-cholecystectomy-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

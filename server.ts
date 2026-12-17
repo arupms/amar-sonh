@@ -102,6 +102,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'colon-cancer-symptoms-treatment-bengali',
   'gerd-symptoms-causes-treatment-bangla',
   'covid-19-pj21-perijove-variant-bangla',
+  'laparoscopic-cholecystectomy-bangla',
 ];
 
 async function startServer() {
@@ -718,6 +719,18 @@ Sitemap: ${baseUrl}/sitemap.xml
       h1: 'COVID-19 PJ.2.1 ভ্যারিয়েন্ট: লক্ষণ, ঝুঁকি ও সতর্কতা',
       description:
         'নতুন কোভিড-১৯ ভ্যারিয়েন্ট PJ.2.1 বা পেরিজোভ কী? লক্ষণ, ঝুঁকি, টিকা, ভারতের পরিস্থিতি ও প্রতিরোধের উপায় জানুন বাংলায়।',
+    },
+    '/articles/laparoscopic-cholecystectomy-bangla': {
+      title: 'ল্যাপারোস্কোপিক কোলেসিস্টেকটমি: পিত্তথলির পাথরের অপারেশন',
+      h1: 'ল্যাপারোস্কোপিক কোলেসিস্টেকটমি: পিত্তথলির পাথরের অপারেশন',
+      description:
+        'পিত্তথলির পাথরের ল্যাপারোস্কোপিক অপারেশন কীভাবে হয়, প্রস্তুতি, ঝুঁকি, খরচের বিষয়, সুস্থ হওয়ার সময় ও খাবার সম্পর্কে জানুন।',
+    },
+    '/laparoscopic-cholecystectomy-bangla': {
+      title: 'ল্যাপারোস্কোপিক কোলেসিস্টেকটমি: পিত্তথলির পাথরের অপারেশন',
+      h1: 'ল্যাপারোস্কোপিক কোলেসিস্টেকটমি: পিত্তথলির পাথরের অপারেশন',
+      description:
+        'পিত্তথলির পাথরের ল্যাপারোস্কোপিক অপারেশন কীভাবে হয়, প্রস্তুতি, ঝুঁকি, খরচের বিষয়, সুস্থ হওয়ার সময় ও খাবার সম্পর্কে জানুন।',
     },
     '/news': {
       title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
