@@ -151,6 +151,15 @@ export default function App() {
     if (cleanPath === '/articles') {
       return <ArticlesListPage articles={articles} onNavigate={navigate} />;
     }
+    if (cleanPath === '/stomach-cancer-symptoms-treatment-bengali') {
+      return (
+        <ArticleDetailPage
+          slug="stomach-cancer-symptoms-treatment-bengali"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath === '/breast-cancer-symptoms-treatment-bengali') {
       return (
         <ArticleDetailPage
@@ -209,6 +218,15 @@ export default function App() {
       return (
         <ArticleDetailPage
           slug="laparoscopic-appendectomy-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
+    if (cleanPath === '/prostate-cancer-lakshan-chikitsa') {
+      return (
+        <ArticleDetailPage
+          slug="prostate-cancer-lakshan-chikitsa"
           articles={articles}
           onNavigate={navigate}
         />

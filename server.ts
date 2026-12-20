@@ -104,6 +104,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'covid-19-pj21-perijove-variant-bangla',
   'laparoscopic-cholecystectomy-bangla',
   'laparoscopic-appendectomy-bangla',
+  'prostate-cancer-lakshan-chikitsa',
 ];
 
 async function startServer() {
@@ -661,6 +662,12 @@ Sitemap: ${baseUrl}/sitemap.xml
       description:
         'পাকস্থলীর ক্যান্সারের প্রাথমিক লক্ষণ, কারণ, পরীক্ষা, স্টেজ, চিকিৎসা ও প্রতিরোধের উপায় সহজ বাংলায় জানুন। কখন ডাক্তার দেখাবেন?',
     },
+    '/stomach-cancer-symptoms-treatment-bengali': {
+      title: 'পাকস্থলীর ক্যান্সার: লক্ষণ, কারণ ও চিকিৎসা | স্বাস্থ্য দিশা',
+      h1: 'পাকস্থলীর ক্যান্সার: লক্ষণ, কারণ, চিকিৎসা ও প্রতিরোধ',
+      description:
+        'পাকস্থলীর ক্যান্সারের প্রাথমিক লক্ষণ, কারণ, পরীক্ষা, স্টেজ, চিকিৎসা ও প্রতিরোধের উপায় সহজ বাংলায় জানুন। কখন ডাক্তার দেখাবেন?',
+    },
     '/articles/breast-cancer-symptoms-treatment-bengali': {
       title: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা | স্বাস্থ্য দিশা',
       h1: 'স্তন ক্যান্সার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
@@ -745,6 +752,18 @@ Sitemap: ${baseUrl}/sitemap.xml
       description:
         'অ্যাপেন্ডিসাইটিসের লক্ষণ, ল্যাপারোস্কোপিক অ্যাপেন্ডিক্স অপারেশন, ঝুঁকি, সুস্থ হওয়ার সময় ও খাবার সম্পর্কে সহজ বাংলায় জানুন।',
     },
+    '/articles/prostate-cancer-lakshan-chikitsa': {
+      title: 'প্রস্টেট ক্যানসার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      h1: 'প্রস্টেট ক্যানসার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      description:
+        'প্রস্টেট ক্যানসারের প্রাথমিক লক্ষণ কী, কেন হয়, PSA টেস্ট কীভাবে হয় এবং কী কী চিকিৎসা আছে, সহজ বাংলায় জেনে নিন।',
+    },
+    '/prostate-cancer-lakshan-chikitsa': {
+      title: 'প্রস্টেট ক্যানসার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      h1: 'প্রস্টেট ক্যানসার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
+      description:
+        'প্রস্টেট ক্যানসারের প্রাথমিক লক্ষণ কী, কেন হয়, PSA টেস্ট কীভাবে হয় এবং কী কী চিকিৎসা আছে, সহজ বাংলায় জেনে নিন।',
+    },
     '/news': {
       title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
       h1: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট',
@@ -780,6 +799,22 @@ Sitemap: ${baseUrl}/sitemap.xml
       .replace(
         /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/i,
         `<meta name="description" content="${safeDesc}" />`
+      )
+      .replace(
+        /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/i,
+        `<meta property="og:title" content="${safeTitle}" />`
+      )
+      .replace(
+        /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/i,
+        `<meta property="og:description" content="${safeDesc}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/i,
+        `<meta name="twitter:title" content="${safeTitle}" />`
+      )
+      .replace(
+        /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/i,
+        `<meta name="twitter:description" content="${safeDesc}" />`
       )
       .replace(/<h1>[\s\S]*?<\/h1>/i, `<h1>${safeH1}</h1>`);
   };
@@ -827,8 +862,20 @@ Sitemap: ${baseUrl}/sitemap.xml
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { dotfiles: 'allow', index: false }));
     app.get('*', (req, res) => {
+      const reqPath = req.path || '/';
+      const isAssetOrApi =
+        reqPath.startsWith('/api/') ||
+        reqPath.startsWith('/mcp') ||
+        reqPath.startsWith('/.well-known/') ||
+        reqPath.startsWith('/assets/') ||
+        reqPath.startsWith('/src/') ||
+        /\.[a-zA-Z0-9]+$/.test(reqPath);
+      if (isAssetOrApi) {
+        res.status(404).end();
+        return;
+      }
       const rawHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-      const seoHtml = injectRouteHtmlMeta(rawHtml, req.path || '/');
+      const seoHtml = injectRouteHtmlMeta(rawHtml, reqPath);
       res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(seoHtml);
     });
   }
