@@ -232,6 +232,15 @@ export default function App() {
         />
       );
     }
+    if (cleanPath === '/laparoscopic-hernia-surgery-bangla') {
+      return (
+        <ArticleDetailPage
+          slug="laparoscopic-hernia-surgery-bangla"
+          articles={articles}
+          onNavigate={navigate}
+        />
+      );
+    }
     if (cleanPath.startsWith('/articles/')) {
       const slug = cleanPath.replace('/articles/', '');
       return (

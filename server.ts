@@ -105,6 +105,7 @@ const BUILTIN_ARTICLE_SLUGS = [
   'laparoscopic-cholecystectomy-bangla',
   'laparoscopic-appendectomy-bangla',
   'prostate-cancer-lakshan-chikitsa',
+  'laparoscopic-hernia-surgery-bangla',
 ];
 
 async function startServer() {
@@ -763,6 +764,18 @@ Sitemap: ${baseUrl}/sitemap.xml
       h1: 'প্রস্টেট ক্যানসার: লক্ষণ, কারণ, পরীক্ষা ও চিকিৎসা',
       description:
         'প্রস্টেট ক্যানসারের প্রাথমিক লক্ষণ কী, কেন হয়, PSA টেস্ট কীভাবে হয় এবং কী কী চিকিৎসা আছে, সহজ বাংলায় জেনে নিন।',
+    },
+    '/articles/laparoscopic-hernia-surgery-bangla': {
+      title: 'ল্যাপারোস্কোপিক হার্নিয়া সার্জারি: হার্নিয়ার অপারেশন',
+      h1: 'ল্যাপারোস্কোপিক হার্নিয়া সার্জারি: হার্নিয়ার অপারেশন',
+      description:
+        'হার্নিয়ার লক্ষণ, ল্যাপারোস্কোপিক হার্নিয়া সার্জারি কীভাবে হয়, ঝুঁকি, সুস্থ হওয়ার সময় ও সতর্কতা সহজ বাংলায় জানুন।',
+    },
+    '/laparoscopic-hernia-surgery-bangla': {
+      title: 'ল্যাপারোস্কোপিক হার্নিয়া সার্জারি: হার্নিয়ার অপারেশন',
+      h1: 'ল্যাপারোস্কোপিক হার্নিয়া সার্জারি: হার্নিয়ার অপারেশন',
+      description:
+        'হার্নিয়ার লক্ষণ, ল্যাপারোস্কোপিক হার্নিয়া সার্জারি কীভাবে হয়, ঝুঁকি, সুস্থ হওয়ার সময় ও সতর্কতা সহজ বাংলায় জানুন।',
     },
     '/news': {
       title: 'চিকিৎসা সংবাদ ও জনস্বাস্থ্য আপডেট | স্বাস্থ্য দিশা',
